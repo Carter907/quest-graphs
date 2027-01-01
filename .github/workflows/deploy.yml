@@ -1,0 +1,58 @@
+name: Deploy study.qstweb.org
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One at a time, and never stopped halfway
+concurrency:
+  group: deploy
+
+jobs:
+  # Checks everything again, because a pull request could have changed its own checks. This job has no secrets.
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: bash scripts/get-quest.sh "$RUNNER_TEMP/quest"
+      - run: bash scripts/check-graphs.sh "$RUNNER_TEMP/quest/quest"
+      - run: bash scripts/build-site.sh "$RUNNER_TEMP/quest/quest"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: site
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+  # Runs only once the repository variable PUBLISH is "true".
+  deploy:
+    needs: build
+    if: vars.PUBLISH == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: study
+      url: https://study.qstweb.org/graphs.json
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: site
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - run: npx --yes wrangler@4.177.0 deploy --env=""
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

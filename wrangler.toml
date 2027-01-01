@@ -1,0 +1,17 @@
+# study.qstweb.org, from the website that scripts/build-site.sh makes
+name = "qst-study"
+compatibility_date = "2026-12-08"
+workers_dev = false
+
+routes = [
+  { pattern = "study.qstweb.org/*", zone_name = "qstweb.org" }
+]
+
+[assets]
+directory = "./site"
+
+# A separate copy on a workers.dev address, for testing: wrangler deploy --env preview
+[env.preview]
+name = "qst-study-preview"
+workers_dev = true
+routes = []

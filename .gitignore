@@ -1,0 +1,6 @@
+# Course files, notes, progress and plans, which Quest keeps in hidden files
+graphs/*/**/.*
+
+# The built website
+/site/
+.wrangler/
