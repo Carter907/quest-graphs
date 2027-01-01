@@ -1,6 +1,6 @@
 name: Check
 
-# Never use pull_request_target here. It would run a stranger's pull request with this repository's permissions.
+# Never use pull_request_target here. It would run a stranger's pull requith this repository's permissions.
 on:
   pull_request:
     branches: [main]
