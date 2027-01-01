@@ -1,0 +1,44 @@
+name: Check
+
+# Never use pull_request_target here. It would run a stranger's pull request with this repository's permissions.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      # This is the pull request merged into main, so its first parent is main.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Check which files changed
+        id: changes
+        env:
+          FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
+        run: |
+          graph="$(bash scripts/check-changes.sh HEAD^1 HEAD "$FORK")"
+          echo "graph=$graph" >> "$GITHUB_OUTPUT"
+
+      - name: Download quest
+        run: bash scripts/get-quest.sh "$RUNNER_TEMP/quest"
+
+      # Without a changed graph, this checks them all, because the change may be to quest or the checks.
+      - name: Check the graph
+        env:
+          GRAPH: ${{ steps.changes.outputs.graph }}
+        run: bash scripts/check-graphs.sh "$RUNNER_TEMP/quest/quest" "$GRAPH"
+
+      - name: Build the whole website
+        run: bash scripts/build-site.sh "$RUNNER_TEMP/quest/quest"
