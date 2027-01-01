@@ -1,0 +1,6 @@
+format: 4
+title: Test graph, even numbers
+description: A made-up graph that tests this repository's checks.
+subjects: [Mathematics]
+authors: [Quest]
+scopes: [explanation]
