@@ -1,0 +1,88 @@
+title: Rates and Approximation
+description: Ten problems on related rates, linear approximation and Newton's method. Aim for 80%.
+tags: [calculus, applications]
+related_guides: [Related Rates, Linear Approximation, Newton's Method]
+items:
+  - id: ra-square
+    type: numerical
+    prompt: 'The side of a square grows at $3$ cm/s. How fast is its area growing, in square centimeters per second, when the side is $4$ cm?'
+    numeric: {value: 24, tolerance: 0.001, tolerance_type: absolute}
+    solution: '$A = s^2$, so $\dfrac{dA}{dt} = 2s \dfrac{ds}{dt} = 2(4)(3) = 24$.'
+  - id: ra-ladder
+    type: numerical
+    prompt: 'A $10$ m ladder leans on a wall. Its foot is pulled away at $2$ m/s. Let $y$ be the height of the top in meters. Find $\dfrac{dy}{dt}$ when the foot is $6$ m from the wall.'
+    numeric: {value: -1.5, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'When $x = 6$, $y = 8$. From $x\dfrac{dx}{dt} + y\dfrac{dy}{dt} = 0$, $\dfrac{dy}{dt} = -\dfrac{6 \cdot 2}{8} = -1.5$. It is negative because the top is moving down.'
+  - id: ra-substitute
+    type: multiple_choice
+    prompt: 'In a related rates problem, which number may you substitute *before* differentiating?'
+    choices:
+      - text: A length that never changes
+        correct: true
+        feedback: 'Its derivative really is $0$, so nothing is lost.'
+      - text: The distance at the moment you are asked about
+        correct: false
+        feedback: 'That distance is changing. Substituting early makes it a constant.'
+      - text: Any number given in the problem
+        correct: false
+        feedback: 'Some of them hold only for one moment.'
+      - text: The known rate
+        correct: false
+        feedback: 'Rates do not appear in the equation until you have differentiated.'
+    solution: 'Values that hold only at one moment go in after differentiating. True constants can go in at any time.'
+  - id: ra-tank
+    type: numerical
+    prompt: 'A tank holds $V = 2h^3$ liters when the water is $h$ cm deep. Water runs in at $54$ liters per minute. How fast is the depth rising, in cm per minute, when $h = 3$?'
+    numeric: {value: 1, tolerance: 0.001, tolerance_type: absolute}
+    solution: '$\dfrac{dV}{dt} = 6h^2 \dfrac{dh}{dt}$, so $54 = 54 \dfrac{dh}{dt}$.'
+  - id: ra-estimate
+    type: numerical
+    prompt: 'Use a linear approximation at $a = 8$ to estimate $\sqrt[3]{8.6}$.'
+    numeric: {value: 2.05, tolerance: 0.0005, tolerance_type: absolute}
+    solution: '$f(8) = 2$ and $f''(8) = \dfrac{1}{3 \cdot 8^{2/3}} = \dfrac{1}{12}$. The estimate is $2 + \dfrac{0.6}{12} = 2.05$.'
+  - id: ra-linear
+    type: math_expression
+    prompt: 'Find the linear approximation of $f(x) = \dfrac{1}{x}$ at $a = 2$.'
+    math: {answer: '1 - \frac{x}{4}', variables: [x], grading_mode: equivalent}
+    solution: '$f(2) = \dfrac{1}{2}$ and $f''(2) = -\dfrac{1}{4}$, so $L(x) = \dfrac{1}{2} - \dfrac{1}{4}(x - 2) = 1 - \dfrac{x}{4}$.'
+  - id: ra-bend
+    type: multiple_choice
+    prompt: 'A curve bends upward near $a$. Is its linear approximation at $a$ too high or too low nearby?'
+    choices:
+      - text: Too low on both sides
+        correct: true
+        feedback: 'The curve lies above its tangent line on both sides.'
+      - text: Too high on both sides
+        correct: false
+        feedback: 'That is the case for a curve that bends downward.'
+      - text: Too low on the right and too high on the left
+        correct: false
+        feedback: 'The bend is the same on both sides, so the error has the same direction.'
+    solution: 'A curve that bends upward stays above its tangent line, so the line is too low.'
+  - id: ra-error
+    type: numerical
+    prompt: 'The radius of a circle is measured as $10$ cm, with a possible error of $0.1$ cm. By what **percentage** could the area be wrong? Use a differential.'
+    numeric: {value: 2, tolerance: 0.05, tolerance_type: absolute}
+    solution: '$\dfrac{dA}{A} = \dfrac{2\pi r\, dr}{\pi r^2} = \dfrac{2\, dr}{r} = \dfrac{0.2}{10} = 2\%$.'
+  - id: ra-newton
+    type: numerical
+    prompt: 'Use Newton''s method on $x^3 - 10 = 0$, starting from $x_0 = 2$. Find $x_1$ to three decimal places.'
+    numeric: {value: 2.1667, tolerance: 0.001, tolerance_type: absolute}
+    solution: '$x_1 = 2 - \dfrac{-2}{12} \approx 2.167$.'
+  - id: ra-bad-start
+    type: multiple_answers
+    prompt: 'You want to use Newton''s method on $f(x) = x^3 - 3x + 1$. Which starting points fail at once?'
+    choices:
+      - text: '$-1$'
+        correct: true
+        feedback: '$f''(-1) = 0$, so the tangent line is horizontal.'
+      - text: '$0$'
+        correct: false
+        feedback: '$f''(0) = -3$, so the first step works.'
+      - text: '$1$'
+        correct: true
+        feedback: '$f''(1) = 0$, so the tangent line is horizontal.'
+      - text: '$2$'
+        correct: false
+        feedback: '$f''(2) = 9$, so the first step works.'
+    solution: '$f''(x) = 3x^2 - 3$ is $0$ at $x = 1$ and $x = -1$. The formula divides by zero there.'

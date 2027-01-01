@@ -1,0 +1,79 @@
+title: Differentiation
+description: Ten problems on the derivative rules and where they apply. Aim for 80%.
+tags: [calculus, differentiation]
+related_guides: [Derivatives, Product and Quotient Rules, Chain Rule, Implicit Differentiation, Inverse Function Derivatives]
+items:
+  - id: df-powers
+    type: math_expression
+    prompt: 'Differentiate $6\sqrt{x} + \dfrac{1}{x}$ for $x > 0$.'
+    math: {answer: '\frac{3}{\sqrt{x}} - \frac{1}{x^2}', variables: [x], grading_mode: equivalent}
+    solution: 'Write it as $6x^{1/2} + x^{-1}$. The power rule gives $3x^{-1/2} - x^{-2}$.'
+  - id: df-velocity
+    type: numerical
+    prompt: 'A ball thrown upward is $20t - 5t^2$ meters high after $t$ seconds. What is its velocity at $t = 3$, in m/s? Count upward as positive.'
+    numeric: {value: -10, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'The velocity is $20 - 10t$. At $t = 3$ it is $-10$, so the ball is falling at $10$ m/s.'
+  - id: df-not-differentiable
+    type: multiple_answers
+    prompt: 'Which functions are **not** differentiable at $x = 0$?'
+    choices:
+      - text: '$|x|$'
+        correct: true
+        feedback: 'It has a corner at $0$.'
+      - text: '$x^3$'
+        correct: false
+        feedback: 'Its derivative $3x^2$ is $0$ at $0$. A flat tangent line is fine.'
+      - text: '$\dfrac{1}{x}$'
+        correct: true
+        feedback: 'It is not even defined at $0$.'
+      - text: '$\sqrt[3]{x}$'
+        correct: true
+        feedback: 'Its tangent line is vertical at $0$.'
+    solution: 'A derivative fails to exist at a corner, at a discontinuity, and where the tangent line is vertical.'
+  - id: df-product
+    type: math_expression
+    prompt: 'Differentiate $e^x \sin x$.'
+    math: {answer: 'e^x \sin(x) + e^x \cos(x)', variables: [x], grading_mode: equivalent}
+    solution: 'Each factor takes a turn: $e^x \sin x + e^x \cos x$.'
+  - id: df-quotient
+    type: math_expression
+    prompt: 'Differentiate $\dfrac{2x + 1}{x - 3}$.'
+    math: {answer: '-\frac{7}{(x - 3)^2}', variables: [x], grading_mode: equivalent}
+    solution: '$\dfrac{2(x - 3) - (2x + 1)}{(x - 3)^2} = -\dfrac{7}{(x - 3)^2}$.'
+  - id: df-chain
+    type: multiple_choice
+    prompt: 'What is $\dfrac{d}{dx} \sin(x^3)$?'
+    choices:
+      - text: '$\cos(3x^2)$'
+        correct: false
+        feedback: 'The inside stays as $x^3$. Its derivative is a separate factor.'
+      - text: '$\cos(x^3)$'
+        correct: false
+        feedback: 'Multiply by the derivative of the inside.'
+      - text: '$3x^2 \cos(x^3)$'
+        correct: true
+        feedback: 'The outer derivative at $x^3$, times $3x^2$.'
+      - text: '$3 \sin^2 x \cos x$'
+        correct: false
+        feedback: 'That is the derivative of $\sin^3 x$, where the cube is outside.'
+    solution: 'The outer function is sine and the inner function is $x^3$, so the derivative is $\cos(x^3) \cdot 3x^2$.'
+  - id: df-chain-value
+    type: numerical
+    prompt: 'Let $f(x) = \sqrt{3x + 1}$. Find $f''(5)$.'
+    numeric: {value: 0.375, tolerance: 0.001, tolerance_type: absolute}
+    solution: '$f''(x) = \dfrac{3}{2\sqrt{3x + 1}}$. At $x = 5$ this is $\dfrac{3}{2 \cdot 4} = 0.375$.'
+  - id: df-implicit
+    type: numerical
+    prompt: 'Find the slope of the curve $x^2 - xy + y^2 = 7$ at the point $(3, 1)$.'
+    numeric: {value: 5, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'Differentiating gives $2x - y - x \dfrac{dy}{dx} + 2y \dfrac{dy}{dx} = 0$, so $\dfrac{dy}{dx} = \dfrac{y - 2x}{2y - x} = \dfrac{-5}{-1} = 5$.'
+  - id: df-inverse
+    type: math_expression
+    prompt: 'Let $f(x) = x^5 + x$. Find $(f^{-1})''(2)$. Give an exact answer.'
+    math: {answer: '\frac{1}{6}', grading_mode: equivalent}
+    solution: '$f(1) = 2$, and $f''(x) = 5x^4 + 1$ gives $f''(1) = 6$. The answer is $\frac{1}{6}$.'
+  - id: df-arctan
+    type: math_expression
+    prompt: 'Differentiate $\arctan(2x)$.'
+    math: {answer: '\frac{2}{1 + 4x^2}', variables: [x], grading_mode: equivalent}
+    solution: 'The outer derivative is $\dfrac{1}{1 + (2x)^2}$, and the inner derivative is $2$.'
