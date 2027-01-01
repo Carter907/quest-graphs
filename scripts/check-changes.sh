@@ -26,7 +26,8 @@ graph=""
 others=0
 while IFS= read -r -d '' file; do
   shown="$(printf '%q' "$file")"
-  if [[ "$file" != graphs/* ]]; then
+  # graphs/.gitkeep only keeps the folder in Git, so it isn't part of a graph.
+  if [[ "$file" != graphs/* || "$file" == graphs/.gitkeep ]]; then
     [[ "$fork" == false ]] || fail "$shown is outside graphs/. Change only your graph's folder, and open an issue about the rest."
     others=$((others + 1))
     continue
