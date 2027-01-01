@@ -1,0 +1,17 @@
+package_id: test-even-numbers
+title: Test graph, even numbers questions
+items:
+  - id: Q1
+    title: Even numbers
+    guide_id: even-numbers
+    segment: "## Definition"
+    scope: explanation
+    type: true_false
+    prompt: "8 is an even number."
+    choices:
+      - text: "True"
+        correct: true
+        feedback: "An even number is a whole number that 2 divides exactly."
+      - text: "False"
+        correct: false
+        feedback: "An even number is a whole number that 2 divides exactly."

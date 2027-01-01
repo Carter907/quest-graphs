@@ -1,0 +1,17 @@
+package_id: test-odd-numbers
+title: Test graph, odd numbers questions
+items:
+  - id: Q1
+    title: Odd numbers
+    guide_id: odd-numbers
+    segment: "## Definition"
+    scope: explanation
+    type: true_false
+    prompt: "7 is an odd number."
+    choices:
+      - text: "True"
+        correct: true
+        feedback: "An odd number is a whole number that 2 does not divide exactly."
+      - text: "False"
+        correct: false
+        feedback: "An odd number is a whole number that 2 does not divide exactly."
