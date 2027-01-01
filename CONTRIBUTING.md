@@ -43,6 +43,8 @@ If you haven't made a graph yet, start with [Quest](https://github.com/Carter907
 
    This is a summary. Read the [full licenses](https://creativecommons.org/share-your-work/cclicenses/) before you choose.
 
+   You contribute your graph only under the license in its `manifest.yaml`. The [AGPL-3.0](./scripts/LICENSE) in this repository covers only the scripts and workflows, in `scripts/` and `.github/`, and never a graph.
+
 4. **Leave out course files and private notes,** such as textbook PDFs. The website never includes course files, but this repository would make them public. Quest keeps course files, your notes and your progress in hidden files, whose names start with a dot. Git ignores those here, unless you add them by force or upload them on GitHub's website.
 
 5. **Save images in the graph's folder,** and show them with `![description](file)`. Images from other websites are refused, and HTML shows as text. Keep each file under 5 MB and the whole graph under 50 MB.

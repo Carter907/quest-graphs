@@ -14,6 +14,8 @@ A public archive of knowledge graphs for [Quest](https://qstweb.org). Each graph
 
 Each graph has its own license, named in its `manifest.yaml` and on its page. Check it before you reuse a graph, because some don't allow commercial use or changed versions.
 
+The [AGPL-3.0](./scripts/LICENSE) covers only the scripts and workflows, in `scripts/` and `.github/`. It doesn't cover any graph.
+
 ## What is here
 
 | Path | What it is |
