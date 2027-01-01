@@ -1,0 +1,67 @@
+title: Integration
+description: Ten problems on antiderivatives, definite integrals and area. Aim for 80%.
+tags: [calculus, integration]
+related_guides: [Antiderivatives, Definite Integrals, Fundamental Theorem, U-Substitution, Area Between Curves]
+items:
+  - id: int-constant
+    type: math_expression
+    prompt: 'Find $F(x)$ for $x > 0$ if $F''(x) = 6x^2 - \dfrac{2}{x^2}$ and $F(1) = 5$.'
+    math: {answer: '2x^3 + \frac{2}{x} + 1', variables: [x], grading_mode: equivalent}
+    solution: '$F(x) = 2x^3 + \dfrac{2}{x} + C$, and $F(1) = 4 + C = 5$ gives $C = 1$.'
+  - id: int-left-sum
+    type: numerical
+    prompt: 'Estimate $\displaystyle\int_0^3 2^x\, dx$ with three rectangles of width $1$. Use the value at the **left** end of each.'
+    numeric: {value: 7, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'The heights are $2^0 = 1$, $2^1 = 2$ and $2^2 = 4$, so the sum is $7$. The function rises, so this is too low.'
+  - id: int-displacement
+    type: numerical
+    prompt: 'A cart''s velocity is $6 - 2t$ m/s. Find its **displacement** from $t = 0$ to $t = 4$, in meters.'
+    numeric: {value: 8, tolerance: 0.001, tolerance_type: absolute}
+    solution: '$\left[6t - t^2\right]_0^4 = 24 - 16 = 8$.'
+  - id: int-distance
+    type: numerical
+    prompt: 'A cart''s velocity is $6 - 2t$ m/s. Find the total **distance** it travels from $t = 0$ to $t = 4$, in meters.'
+    numeric: {value: 10, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'The velocity changes sign at $t = 3$. The cart goes $9$ m forward and then $1$ m back, for a total of $10$ m.'
+  - id: int-evaluate
+    type: numerical
+    prompt: 'Evaluate $\displaystyle\int_1^4 3\sqrt{x}\, dx$.'
+    numeric: {value: 14, tolerance: 0.001, tolerance_type: absolute}
+    solution: '$\left[2x^{3/2}\right]_1^4 = 16 - 2 = 14$.'
+  - id: int-moving-limit
+    type: math_expression
+    prompt: 'Find $\dfrac{d}{dx} \displaystyle\int_0^{x^2} e^{-t}\, dt$.'
+    math: {answer: '2x e^{-x^2}', variables: [x], grading_mode: equivalent}
+    solution: 'Put the upper limit into the function, then multiply by its derivative: $e^{-x^2} \cdot 2x$.'
+  - id: int-choose-u
+    type: multiple_choice
+    prompt: 'For which integral does $u = x^2 + 1$ work directly?'
+    choices:
+      - text: '$\displaystyle\int x (x^2 + 1)^5\, dx$'
+        correct: true
+        feedback: '$du = 2x\, dx$, and $x\, dx$ is there. Only a constant is missing.'
+      - text: '$\displaystyle\int (x^2 + 1)^5\, dx$'
+        correct: false
+        feedback: 'The factor $x$ is missing, and only constants can be adjusted. Multiply it out instead.'
+      - text: '$\displaystyle\int \frac{1}{x^2 + 1}\, dx$'
+        correct: false
+        feedback: 'The factor $x$ is missing. This one is in the table: $\arctan x + C$.'
+      - text: '$\displaystyle\int \frac{x^2 + 1}{x}\, dx$'
+        correct: false
+        feedback: 'Divide first, to get $x + \frac{1}{x}$.'
+    solution: 'The derivative of $x^2 + 1$ is $2x$, so the integral needs a factor $x$ on top.'
+  - id: int-substitute
+    type: math_expression
+    prompt: 'Evaluate $\displaystyle\int_1^e \frac{(\ln x)^2}{x}\, dx$. Give an exact answer.'
+    math: {answer: '\frac{1}{3}', grading_mode: equivalent}
+    solution: 'With $u = \ln x$, $du = \dfrac{1}{x}\, dx$, and the limits become $0$ and $1$. $\int_0^1 u^2\, du = \dfrac{1}{3}$.'
+  - id: int-area
+    type: math_expression
+    prompt: 'Find the area between $y = \sqrt{x}$ and $y = x^2$. Give an exact answer.'
+    math: {answer: '\frac{1}{3}', grading_mode: equivalent}
+    solution: 'They meet at $0$ and $1$, with $\sqrt{x}$ on top. $\int_0^1 (\sqrt{x} - x^2)\, dx = \dfrac{2}{3} - \dfrac{1}{3} = \dfrac{1}{3}$.'
+  - id: int-average
+    type: numerical
+    prompt: 'Find the average value of $f(x) = x^2$ on $[0, 3]$.'
+    numeric: {value: 3, tolerance: 0.001, tolerance_type: absolute}
+    solution: '$\dfrac{1}{3} \displaystyle\int_0^3 x^2\, dx = \dfrac{1}{3} \cdot 9 = 3$.'

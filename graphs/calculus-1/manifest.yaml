@@ -1,0 +1,51 @@
+format: 4
+title: Calculus I Foundations
+description: Limits, derivatives and integrals for a first calculus course, from the idea of a limit to the Fundamental Theorem, with an optional precalculus review.
+subjects: [Mathematics]
+authors: [Quest]
+license: CC-BY-NC-SA-4.0
+sources:
+  - title: OpenStax Calculus Volume 1
+    url: https://openstax.org/details/books/calculus-volume-1
+    note: Used to check facts.
+scopes:
+  - concept
+  - topic
+relaxed_subguides: false
+strict_coverage: false
+require_subguides: true
+tours:
+  - name: Calculus I
+    guides:
+      - Functions
+      - Composition and Inverses
+      - Trigonometric Functions
+      - Exponentials and Logarithms
+      - Precalculus Review
+      - Limits
+      - Computing Limits
+      - Limits at Infinity
+      - Continuity
+      - Epsilon-Delta
+      - Limits and Continuity
+      - Derivatives
+      - Product and Quotient Rules
+      - Chain Rule
+      - Implicit Differentiation
+      - Inverse Function Derivatives
+      - Differentiation
+      - Related Rates
+      - Linear Approximation
+      - Newton's Method
+      - Rates and Approximation
+      - Mean Value Theorem
+      - Curve Sketching
+      - Optimization
+      - L'Hôpital's Rule
+      - Analyzing Functions
+      - Antiderivatives
+      - Definite Integrals
+      - Fundamental Theorem
+      - U-Substitution
+      - Area Between Curves
+      - Integration

@@ -1,0 +1,91 @@
+title: Precalculus Readiness
+description: Ten problems to see whether you are ready for calculus. With 80% you can skip the review. Each solution names the guide to read.
+tags: [calculus, precalculus]
+related_guides: [Functions, Composition and Inverses, Trigonometric Functions, Exponentials and Logarithms]
+items:
+  - id: pr-evaluate
+    type: numerical
+    prompt: 'For $f(x) = 2x^2 - x$, find $f(-2)$.'
+    numeric: {value: 10, tolerance: 0.001, tolerance_type: absolute}
+    solution: '$2(-2)^2 - (-2) = 8 + 2 = 10$. To review, read Functions.'
+  - id: pr-domain
+    type: multiple_choice
+    prompt: 'What is the domain of $f(x) = \dfrac{1}{\sqrt{4 - x}}$?'
+    choices:
+      - text: '$x < 4$'
+        correct: true
+        feedback: 'The number under the root must be positive, since it is also in a denominator.'
+      - text: '$x \le 4$'
+        correct: false
+        feedback: 'At $x = 4$ you would divide by $0$.'
+      - text: '$x \ne 4$'
+        correct: false
+        feedback: 'For $x > 4$ the root of a negative number is not real.'
+      - text: '$x > 4$'
+        correct: false
+        feedback: 'Test $x = 5$: the root of $-1$ is not real.'
+    solution: '$4 - x$ must be positive, so $x < 4$. To review, read Functions.'
+  - id: pr-slope
+    type: numerical
+    prompt: 'Find the slope of the line through $(1, 5)$ and $(4, -1)$.'
+    numeric: {value: -2, tolerance: 0.001, tolerance_type: absolute}
+    solution: '$\dfrac{-1 - 5}{4 - 1} = -2$. To review, read Functions.'
+  - id: pr-zeros
+    type: multiple_answers
+    prompt: 'Which numbers are zeros of $x^2 - x - 6$?'
+    choices:
+      - text: '$-3$'
+        correct: false
+        feedback: '$9 + 3 - 6 = 6$. Check the signs in your factors.'
+      - text: '$-2$'
+        correct: true
+        feedback: '$4 + 2 - 6 = 0$.'
+      - text: '$2$'
+        correct: false
+        feedback: '$4 - 2 - 6 = -4$. Check the signs in your factors.'
+      - text: '$3$'
+        correct: true
+        feedback: '$9 - 3 - 6 = 0$.'
+    solution: '$x^2 - x - 6 = (x - 3)(x + 2)$. To review, read Functions.'
+  - id: pr-compose
+    type: numerical
+    prompt: 'Let $f(x) = x^2$ and $g(x) = 2x + 1$. Find $f(g(1))$.'
+    numeric: {value: 9, tolerance: 0.001, tolerance_type: absolute}
+    solution: '$g(1) = 3$ comes first, and then $f(3) = 9$. To review, read Composition and Inverses.'
+  - id: pr-inverse
+    type: numerical
+    prompt: 'For $f(x) = x^3 - 1$, find $f^{-1}(7)$.'
+    numeric: {value: 2, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'You need the input that gives $7$: $x^3 = 8$, so $x = 2$. To review, read Composition and Inverses.'
+  - id: pr-sine
+    type: math_expression
+    prompt: 'Find $\sin\dfrac{2\pi}{3}$. Give an exact answer.'
+    math: {answer: '\frac{\sqrt{3}}{2}', grading_mode: equivalent}
+    solution: 'The point at $\frac{2\pi}{3}$ is as high as the one at $\frac{\pi}{3}$. To review, read Trigonometric Functions.'
+  - id: pr-identity
+    type: multiple_choice
+    prompt: 'Which expression equals $1 - \sin^2 x$ for every $x$?'
+    choices:
+      - text: '$\cos^2 x$'
+        correct: true
+        feedback: 'It follows from $\sin^2 x + \cos^2 x = 1$.'
+      - text: '$\cos x$'
+        correct: false
+        feedback: 'The square is missing. $1 - \sin^2 x$ is never negative, but $\cos x$ can be.'
+      - text: '$\tan^2 x$'
+        correct: false
+        feedback: '$\tan^2 x$ is $\frac{\sin^2 x}{\cos^2 x}$. At $x = 0$ it is $0$, not $1$.'
+      - text: '$(1 - \sin x)^2$'
+        correct: false
+        feedback: 'You can''t square term by term.'
+    solution: 'Rearrange $\sin^2 x + \cos^2 x = 1$. To review, read Trigonometric Functions.'
+  - id: pr-logarithm
+    type: numerical
+    prompt: 'Simplify $\ln(e^5) - \ln(e^2)$.'
+    numeric: {value: 3, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'The logarithm undoes the exponential, so this is $5 - 2 = 3$. To review, read Exponentials and Logarithms.'
+  - id: pr-exponent
+    type: numerical
+    prompt: 'Solve $3 \cdot 2^x = 48$.'
+    numeric: {value: 4, tolerance: 0.001, tolerance_type: absolute}
+    solution: '$2^x = 16$, so $x = 4$. To review, read Exponentials and Logarithms.'

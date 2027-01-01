@@ -1,0 +1,103 @@
+title: Limits and Continuity
+description: Ten problems on limits, asymptotes, continuity and epsilon-delta. Aim for 80%.
+tags: [calculus, limits]
+related_guides: [Limits, Computing Limits, Limits at Infinity, Continuity, Epsilon-Delta]
+items:
+  - id: lc-factor
+    type: numerical
+    prompt: 'Find $\lim_{x \to -2} \dfrac{x^2 + 5x + 6}{x + 2}$.'
+    numeric: {value: 1, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'Factor the numerator as $(x + 2)(x + 3)$ and cancel. The limit of $x + 3$ at $-2$ is $1$.'
+  - id: lc-conjugate
+    type: math_expression
+    prompt: 'Find $\lim_{x \to 0} \dfrac{\sqrt{x + 9} - 3}{x}$. Give an exact answer.'
+    math: {answer: '\frac{1}{6}', grading_mode: equivalent}
+    solution: 'Multiplying by the conjugate gives $\dfrac{1}{\sqrt{x + 9} + 3}$, which approaches $\frac{1}{6}$.'
+  - id: lc-one-sided
+    type: multiple_choice
+    prompt: 'Let $f(x) = x + 1$ for $x < 1$, $f(1) = 4$, and $f(x) = 5 - x$ for $x > 1$. What is $\lim_{x \to 1} f(x)$?'
+    choices:
+      - text: '$2$'
+        correct: false
+        feedback: 'That is only the left-hand limit.'
+      - text: '$4$'
+        correct: false
+        feedback: 'That is the right-hand limit, and also $f(1)$. The left-hand limit is different.'
+      - text: '$3$'
+        correct: false
+        feedback: 'One-sided limits are not averaged.'
+      - text: 'It does not exist'
+        correct: true
+        feedback: 'The one-sided limits are $2$ and $4$.'
+    solution: 'From the left the limit is $2$, and from the right it is $4$. They differ, so there is no two-sided limit.'
+  - id: lc-sine
+    type: numerical
+    prompt: 'Find $\lim_{x \to 0} \dfrac{\sin 3x}{x}$, with $x$ in radians.'
+    numeric: {value: 3, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'Write it as $3 \cdot \dfrac{\sin 3x}{3x}$, which approaches $3 \cdot 1$.'
+  - id: lc-end-behavior
+    type: numerical
+    prompt: 'Find $\lim_{x \to \infty} \dfrac{5x^3 - 2x}{10x^3 + 1}$.'
+    numeric: {value: 0.5, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'The degrees are equal, so the limit is the ratio of leading coefficients, $\frac{5}{10}$.'
+  - id: lc-infinite
+    type: multiple_choice
+    prompt: 'What is $\lim_{x \to 3^+} \dfrac{x - 5}{x - 3}$?'
+    choices:
+      - text: '$\infty$'
+        correct: false
+        feedback: 'The denominator is positive, but the numerator is near $-2$.'
+      - text: '$-\infty$'
+        correct: true
+        feedback: 'A number near $-2$ is divided by a tiny positive number.'
+      - text: '$1$'
+        correct: false
+        feedback: 'That is the limit as $x \to \infty$.'
+      - text: '$-2$'
+        correct: false
+        feedback: 'That is the limit of the numerator alone.'
+    solution: 'Just right of $3$, the numerator is near $-2$ and the denominator is small and positive, so the quotient falls without bound.'
+  - id: lc-removable
+    type: multiple_answers
+    prompt: 'Which functions have a removable discontinuity at $x = 2$?'
+    choices:
+      - text: '$\dfrac{x^2 - 4}{x - 2}$'
+        correct: true
+        feedback: 'It equals $x + 2$ everywhere else, so the limit is $4$.'
+      - text: '$\dfrac{1}{x - 2}$'
+        correct: false
+        feedback: 'This is an infinite discontinuity.'
+      - text: '$\dfrac{|x - 2|}{x - 2}$'
+        correct: false
+        feedback: 'This is a jump from $-1$ to $1$.'
+      - text: '$\dfrac{x^2 - 3x + 2}{x - 2}$'
+        correct: true
+        feedback: 'The numerator is $(x - 1)(x - 2)$, so the limit is $1$.'
+    solution: 'A discontinuity is removable when the limit exists. That happens in the first and last functions, where $x - 2$ cancels.'
+  - id: lc-match-pieces
+    type: numerical
+    prompt: 'Let $f(x) = cx + 1$ for $x \le 3$ and $f(x) = x^2 - 2$ for $x > 3$. Which $c$ makes $f$ continuous at $3$?'
+    numeric: {value: 2, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'The pieces must agree at $3$: $3c + 1 = 7$, so $c = 2$.'
+  - id: lc-ivt
+    type: multiple_choice
+    prompt: 'A function $f$ is continuous on $[0, 4]$ with $f(0) = -2$ and $f(4) = 3$. Which statement must be true?'
+    choices:
+      - text: '$f(x) = 0$ for exactly one $x$ in $(0, 4)$'
+        correct: false
+        feedback: 'There is at least one such $x$, but there could be more.'
+      - text: '$f(2) = 0.5$'
+        correct: false
+        feedback: 'This would hold for a straight line, but $f$ can be any continuous function.'
+      - text: '$f(x) = 1$ for some $x$ in $(0, 4)$'
+        correct: true
+        feedback: '$1$ lies between $-2$ and $3$.'
+      - text: 'The largest value of $f$ on $[0, 4]$ is $3$'
+        correct: false
+        feedback: '$f$ may rise above $3$ inside the interval.'
+    solution: 'The Intermediate Value Theorem guarantees that every value between $-2$ and $3$ is reached at least once. It says nothing about how often, where, or how large $f$ can get.'
+  - id: lc-delta
+    type: numerical
+    prompt: 'For $\lim_{x \to 1} (5x + 2) = 7$ and $\varepsilon = 0.1$, what is the largest $\delta$ that works?'
+    numeric: {value: 0.02, tolerance: 0.0001, tolerance_type: absolute}
+    solution: '$|(5x + 2) - 7| = 5|x - 1|$, which is less than $0.1$ exactly when $|x - 1| < 0.02$.'

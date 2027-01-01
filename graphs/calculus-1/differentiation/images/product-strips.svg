@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="370" viewBox="0 0 560 370" font-family="Georgia, 'DejaVu Serif', serif" role="img">
+<title>The strips behind the product rule</title>
+<rect width="560" height="370" rx="6" fill="#fbfaf7"/>
+<rect x="60.0" y="99.2" width="338.5" height="230.8" fill="#0b7285" fill-opacity="0.2"/>
+<rect x="398.5" y="99.2" width="76.2" height="230.8" fill="#f59e0b" fill-opacity="0.2"/>
+<rect x="60.0" y="45.4" width="338.5" height="53.8" fill="#f59e0b" fill-opacity="0.2"/>
+<rect x="398.5" y="45.4" width="76.2" height="53.8" fill="#c2410c" fill-opacity="0.2"/>
+<line x1="60.0" y1="330.0" x2="474.6" y2="330.0" stroke="#2b2f36" stroke-width="1.5"/>
+<line x1="60.0" y1="99.2" x2="474.6" y2="99.2" stroke="#2b2f36" stroke-width="1.5"/>
+<line x1="60.0" y1="45.4" x2="474.6" y2="45.4" stroke="#2b2f36" stroke-width="1.5"/>
+<line x1="60.0" y1="330.0" x2="60.0" y2="45.4" stroke="#2b2f36" stroke-width="1.5"/>
+<line x1="398.5" y1="330.0" x2="398.5" y2="45.4" stroke="#2b2f36" stroke-width="1.5"/>
+<line x1="474.6" y1="330.0" x2="474.6" y2="45.4" stroke="#2b2f36" stroke-width="1.5"/>
+<text x="229.2" y="219.6" text-anchor="middle" fill="#2b2f36" font-size="18" font-style="italic">f · g</text>
+<text x="436.5" y="219.6" text-anchor="middle" fill="#2b2f36" font-size="15" font-style="italic">Δf · g</text>
+<text x="229.2" y="77.3" text-anchor="middle" fill="#2b2f36" font-size="15" font-style="italic">f · Δg</text>
+<text x="229.2" y="350.0" text-anchor="middle" fill="#2b2f36" font-size="15" font-style="italic">f</text>
+<text x="436.5" y="350.0" text-anchor="middle" fill="#2b2f36" font-size="15" font-style="italic">Δf</text>
+<text x="46.0" y="219.6" text-anchor="middle" fill="#2b2f36" font-size="15" font-style="italic">g</text>
+<text x="42.0" y="77.3" text-anchor="middle" fill="#2b2f36" font-size="15" font-style="italic">Δg</text>
+<text x="436.5" y="77.3" text-anchor="middle" fill="#2b2f36" font-size="13">corner</text>
+</svg>

@@ -1,0 +1,103 @@
+title: Analyzing Functions
+description: Ten problems on the Mean Value Theorem, graphs, optimization and L'Hôpital's Rule. Aim for 80%.
+tags: [calculus, applications]
+related_guides: [Mean Value Theorem, Curve Sketching, Optimization, L'Hôpital's Rule]
+items:
+  - id: af-mean-value
+    type: numerical
+    prompt: 'For $f(x) = \sqrt{x}$ on $[0, 4]$, find the $c$ promised by the Mean Value Theorem.'
+    numeric: {value: 1, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'The average rate is $\dfrac{2 - 0}{4} = \dfrac{1}{2}$. Setting $\dfrac{1}{2\sqrt{c}} = \dfrac{1}{2}$ gives $c = 1$.'
+  - id: af-equal-ends
+    type: multiple_choice
+    prompt: 'A function $f$ is differentiable everywhere, and $f(0) = f(4)$. What must be true?'
+    choices:
+      - text: '$f''(c) = 0$ for some $c$ between $0$ and $4$'
+        correct: true
+        feedback: 'The average rate is $0$, so the slope is $0$ at some point.'
+      - text: '$f''(2) = 0$'
+        correct: false
+        feedback: 'The theorem promises a point, but not where it is.'
+      - text: '$f$ is constant between $0$ and $4$'
+        correct: false
+        feedback: 'It could rise and come back, like $x(4 - x)$.'
+      - text: '$f(c) = 0$ for some $c$ between $0$ and $4$'
+        correct: false
+        feedback: 'The theorem is about the slope, not the value.'
+    solution: 'The average rate of change is $0$. By the Mean Value Theorem, the derivative equals $0$ somewhere between.'
+  - id: af-decreasing
+    type: multiple_choice
+    prompt: 'Where is $f(x) = x^3 - 3x^2$ decreasing?'
+    choices:
+      - text: '$0 < x < 2$'
+        correct: true
+        feedback: '$f''(x) = 3x(x - 2)$ is negative only between its zeros.'
+      - text: '$x < 0$ and $x > 2$'
+        correct: false
+        feedback: 'There $f''$ is positive, so the function increases.'
+      - text: '$x < 1$'
+        correct: false
+        feedback: 'That is where $f''''$ is negative. It describes the bend, not the direction.'
+      - text: '$0 < x < 3$'
+        correct: false
+        feedback: 'These are the zeros of $f$. Use the zeros of $f''$.'
+    solution: '$f''(x) = 3x^2 - 6x = 3x(x - 2)$ is negative for $0 < x < 2$.'
+  - id: af-local-minimum
+    type: numerical
+    prompt: 'At which $x$ does $f(x) = 2x^3 - 9x^2 + 12x$ have a local minimum?'
+    numeric: {value: 2, tolerance: 0.001, tolerance_type: absolute}
+    solution: '$f''(x) = 6(x - 1)(x - 2)$ changes from negative to positive at $x = 2$.'
+  - id: af-inflection
+    type: multiple_answers
+    prompt: 'Where does $f(x) = x^4 - 6x^2$ have inflection points?'
+    choices:
+      - text: '$x = -1$'
+        correct: true
+        feedback: '$f''''(x) = 12x^2 - 12$ changes sign here.'
+      - text: '$x = 0$'
+        correct: false
+        feedback: '$f''(0) = 0$, which makes it a critical point. The bend does not change.'
+      - text: '$x = 1$'
+        correct: true
+        feedback: '$f''''(x) = 12x^2 - 12$ changes sign here.'
+      - text: '$x = \sqrt{3}$'
+        correct: false
+        feedback: 'This is a zero of $f''$, so it is a critical point.'
+    solution: '$f''''(x) = 12(x - 1)(x + 1)$ changes sign at $x = 1$ and $x = -1$.'
+  - id: af-signs
+    type: multiple_choice
+    prompt: 'A cup of coffee is cooling, and it cools more slowly as time passes. If $T(t)$ is its temperature, what are the signs of $T''$ and $T''''$?'
+    choices:
+      - text: '$T'' < 0$ and $T'''' > 0$'
+        correct: true
+        feedback: 'The temperature falls, and its negative slope rises toward $0$.'
+      - text: '$T'' < 0$ and $T'''' < 0$'
+        correct: false
+        feedback: 'That would mean it cools faster and faster.'
+      - text: '$T'' > 0$ and $T'''' < 0$'
+        correct: false
+        feedback: 'A positive first derivative means that it is warming.'
+      - text: '$T'' > 0$ and $T'''' > 0$'
+        correct: false
+        feedback: 'A positive first derivative means that it is warming.'
+    solution: 'Cooling means $T'' < 0$. A slope that goes from very negative to slightly negative is increasing, so $T'''' > 0$.'
+  - id: af-rectangle
+    type: numerical
+    prompt: 'A rectangle has perimeter $40$ cm. What is its largest possible area, in square centimeters?'
+    numeric: {value: 100, tolerance: 0.01, tolerance_type: absolute}
+    solution: 'If one side is $x$, the other is $20 - x$, and $A = x(20 - x)$. $A'' = 20 - 2x = 0$ at $x = 10$, a square.'
+  - id: af-closed-interval
+    type: numerical
+    prompt: 'Find the largest value of $f(x) = x^2 - 6x + 1$ on $[1, 6]$.'
+    numeric: {value: 1, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'The critical point is $x = 3$. Compare $f(1) = -4$, $f(3) = -8$ and $f(6) = 1$.'
+  - id: af-lhopital
+    type: math_expression
+    prompt: 'Find $\displaystyle\lim_{x \to 0} \frac{e^x - 1 - x}{x^2}$. Give an exact answer.'
+    math: {answer: '\frac{1}{2}', grading_mode: equivalent}
+    solution: 'The form is $\frac{0}{0}$ twice: $\dfrac{e^x - 1}{2x}$, then $\dfrac{e^x}{2} \to \dfrac{1}{2}$.'
+  - id: af-check-form
+    type: numerical
+    prompt: 'Find $\displaystyle\lim_{x \to 0} \frac{3x + 2}{x + 4}$.'
+    numeric: {value: 0.5, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'Substitution gives $\dfrac{2}{4}$. The form is not $\frac{0}{0}$, so L''Hôpital''s Rule does not apply. Using it anyway would give $3$.'

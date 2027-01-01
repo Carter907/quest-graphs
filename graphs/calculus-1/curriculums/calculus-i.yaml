@@ -1,0 +1,120 @@
+id: calculus-i
+title: Calculus I Foundations
+description: Five units covering limits, derivatives, their uses and integrals, with an optional precalculus review and a final.
+target_outcome: Differentiate and integrate compositions, and explain why the rules work.
+timeline: 10 weeks
+tags: [calculus]
+units:
+  - id: precalculus-review
+    title: Precalculus Review (optional)
+    goal: Check that you are ready, and refresh what you need. Take the quiz first, and read only the guides it points to.
+    time_budget: Before week 1, as needed
+    guides: [Functions, Composition and Inverses, Trigonometric Functions, Exponentials and Logarithms, Precalculus Review]
+    quizzes:
+      - {id: precalculus-review, mastery_threshold: 0.8, optional: true}
+    readings:
+      - {id: openstax-1-1, title: "OpenStax 1.1: Review of Functions", url: "https://openstax.org/books/calculus-volume-1/pages/1-1-review-of-functions", optional: true}
+      - {id: openstax-1-2, title: "OpenStax 1.2: Basic Classes of Functions", url: "https://openstax.org/books/calculus-volume-1/pages/1-2-basic-classes-of-functions", optional: true}
+      - {id: openstax-1-4, title: "OpenStax 1.4: Inverse Functions", url: "https://openstax.org/books/calculus-volume-1/pages/1-4-inverse-functions", optional: true}
+      - {id: openstax-1-3, title: "OpenStax 1.3: Trigonometric Functions", url: "https://openstax.org/books/calculus-volume-1/pages/1-3-trigonometric-functions", optional: true}
+      - {id: openstax-1-5, title: "OpenStax 1.5: Exponential and Logarithmic Functions", url: "https://openstax.org/books/calculus-volume-1/pages/1-5-exponential-and-logarithmic-functions", optional: true}
+  - id: limits-and-continuity
+    title: Limits and Continuity
+    goal: Say precisely what a function does near a point, and compute limits with confidence.
+    time_budget: 2 weeks (10 to 12 hours)
+    guides: [Limits, Computing Limits, Limits at Infinity, Continuity, Epsilon-Delta, Limits and Continuity]
+    quizzes:
+      - {id: limits-and-continuity, mastery_threshold: 0.8}
+    readings:
+      - {id: openstax-2-2, title: "OpenStax 2.2: The Limit of a Function", url: "https://openstax.org/books/calculus-volume-1/pages/2-2-the-limit-of-a-function", optional: true}
+      - {id: openstax-2-3, title: "OpenStax 2.3: The Limit Laws", url: "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws", optional: true}
+      - {id: openstax-4-6, title: "OpenStax 4.6: Limits at Infinity and Asymptotes", url: "https://openstax.org/books/calculus-volume-1/pages/4-6-limits-at-infinity-and-asymptotes", optional: true}
+      - {id: openstax-2-4, title: "OpenStax 2.4: Continuity", url: "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity", optional: true}
+      - {id: openstax-2-5, title: "OpenStax 2.5: The Precise Definition of a Limit", url: "https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit", optional: true}
+    done_criteria:
+      - {id: explain-limit, text: Can explain a limit without using notation}
+      - {id: name-discontinuity, text: Can name the three types of discontinuity and say which can be repaired}
+      - {id: choose-method, text: "Can choose a method for a limit from what substitution gives"}
+  - id: differentiation
+    title: Differentiation
+    goal: Differentiate any combination of the basic functions, and explain where the rules come from.
+    time_budget: 2 weeks (10 to 12 hours)
+    guides: [Derivatives, Product and Quotient Rules, Chain Rule, Implicit Differentiation, Inverse Function Derivatives, Differentiation]
+    quizzes:
+      - {id: differentiation, mastery_threshold: 0.8}
+      - {id: chain-rule-drills, mastery_threshold: 0.8, optional: true}
+    readings:
+      - {id: openstax-3-1, title: "OpenStax 3.1: Defining the Derivative", url: "https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative", optional: true}
+      - {id: openstax-3-2, title: "OpenStax 3.2: The Derivative as a Function", url: "https://openstax.org/books/calculus-volume-1/pages/3-2-the-derivative-as-a-function", optional: true}
+      - {id: openstax-3-3, title: "OpenStax 3.3: Differentiation Rules", url: "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules", optional: true}
+      - {id: openstax-3-5, title: "OpenStax 3.5: Derivatives of Trigonometric Functions", url: "https://openstax.org/books/calculus-volume-1/pages/3-5-derivatives-of-trigonometric-functions", optional: true}
+      - {id: openstax-3-6, title: "OpenStax 3.6: The Chain Rule", url: "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule", optional: true}
+      - {id: openstax-3-8, title: "OpenStax 3.8: Implicit Differentiation", url: "https://openstax.org/books/calculus-volume-1/pages/3-8-implicit-differentiation", optional: true}
+      - {id: openstax-3-7, title: "OpenStax 3.7: Derivatives of Inverse Functions", url: "https://openstax.org/books/calculus-volume-1/pages/3-7-derivatives-of-inverse-functions", optional: true}
+      - {id: openstax-3-9, title: "OpenStax 3.9: Derivatives of Exponential and Logarithmic Functions", url: "https://openstax.org/books/calculus-volume-1/pages/3-9-derivatives-of-exponential-and-logarithmic-functions", optional: true}
+    done_criteria:
+      - {id: explain-derivative, text: Can explain a derivative as both a rate and a slope}
+      - {id: choose-rule, text: Can choose the right rule from the last operation}
+      - {id: implicit-slope, text: Can find the slope of a curve without solving for y}
+  - id: rates-and-approximation
+    title: Rates and Approximation
+    goal: Use derivatives to connect changing quantities, estimate values and solve equations.
+    time_budget: 1 week (5 to 6 hours)
+    guides: [Related Rates, Linear Approximation, Newton's Method, Rates and Approximation]
+    quizzes:
+      - {id: rates-and-approximation, mastery_threshold: 0.8}
+    readings:
+      - {id: openstax-4-1, title: "OpenStax 4.1: Related Rates", url: "https://openstax.org/books/calculus-volume-1/pages/4-1-related-rates", optional: true}
+      - {id: openstax-4-2, title: "OpenStax 4.2: Linear Approximations and Differentials", url: "https://openstax.org/books/calculus-volume-1/pages/4-2-linear-approximations-and-differentials", optional: true}
+      - {id: openstax-4-9, title: "OpenStax 4.9: Newton's Method", url: "https://openstax.org/books/calculus-volume-1/pages/4-9-newtons-method", optional: true}
+    done_criteria:
+      - {id: relate-rates, text: Can turn an equation between quantities into an equation between their rates}
+      - {id: judge-estimate, text: Can say whether a tangent line estimate is too high or too low}
+      - {id: explain-newton, text: Can explain Newton's method with a picture}
+  - id: analyzing-functions
+    title: Analyzing Functions
+    goal: Use derivatives to describe a graph, find the best value and settle undecided limits.
+    time_budget: 2 weeks (10 to 12 hours)
+    guides: [Mean Value Theorem, Curve Sketching, Optimization, L'Hôpital's Rule, Analyzing Functions]
+    quizzes:
+      - {id: analyzing-functions, mastery_threshold: 0.8}
+    readings:
+      - {id: openstax-4-4, title: "OpenStax 4.4: The Mean Value Theorem", url: "https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem", optional: true}
+      - {id: openstax-4-5, title: "OpenStax 4.5: Derivatives and the Shape of a Graph", url: "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph", optional: true}
+      - {id: openstax-4-3, title: "OpenStax 4.3: Maxima and Minima", url: "https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima", optional: true}
+      - {id: openstax-4-7, title: "OpenStax 4.7: Applied Optimization Problems", url: "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems", optional: true}
+      - {id: openstax-4-8, title: "OpenStax 4.8: L'Hôpital's Rule", url: "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule", optional: true}
+    done_criteria:
+      - {id: sketch-graph, text: Can sketch a graph from the signs of its first two derivatives}
+      - {id: justify-best, text: Can explain why a value is the largest or smallest and not only a critical point}
+      - {id: check-form, text: Can say when L'Hôpital's Rule may be used and when it may not}
+  - id: integration
+    title: Integration
+    goal: Recover an amount from its rate, and find areas with the Fundamental Theorem.
+    time_budget: 2 weeks (10 to 12 hours)
+    guides: [Antiderivatives, Definite Integrals, Fundamental Theorem, U-Substitution, Area Between Curves, Integration]
+    quizzes:
+      - {id: integration, mastery_threshold: 0.8}
+    readings:
+      - {id: openstax-4-10, title: "OpenStax 4.10: Antiderivatives", url: "https://openstax.org/books/calculus-volume-1/pages/4-10-antiderivatives", optional: true}
+      - {id: openstax-5-1, title: "OpenStax 5.1: Approximating Areas", url: "https://openstax.org/books/calculus-volume-1/pages/5-1-approximating-areas", optional: true}
+      - {id: openstax-5-2, title: "OpenStax 5.2: The Definite Integral", url: "https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral", optional: true}
+      - {id: openstax-5-3, title: "OpenStax 5.3: The Fundamental Theorem of Calculus", url: "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus", optional: true}
+      - {id: openstax-5-4, title: "OpenStax 5.4: Integration Formulas and the Net Change Theorem", url: "https://openstax.org/books/calculus-volume-1/pages/5-4-integration-formulas-and-the-net-change-theorem", optional: true}
+      - {id: openstax-5-5, title: "OpenStax 5.5: Substitution", url: "https://openstax.org/books/calculus-volume-1/pages/5-5-substitution", optional: true}
+      - {id: openstax-6-1, title: "OpenStax 6.1: Areas between Curves", url: "https://openstax.org/books/calculus-volume-1/pages/6-1-areas-between-curves", optional: true}
+    done_criteria:
+      - {id: explain-theorem, text: Can explain why area grows as fast as the graph is high}
+      - {id: distance-displacement, text: Can tell distance from displacement on a velocity graph}
+      - {id: check-integral, text: Can check an integral by differentiating it}
+  - id: review-and-final
+    title: Review and Final
+    goal: Bring the five units together and show that you can choose the right tool without being told which one.
+    time_budget: 1 week (5 to 6 hours)
+    guides: [Limits and Continuity, Differentiation, Rates and Approximation, Analyzing Functions, Integration]
+    quizzes:
+      - {id: final, mastery_threshold: 0.8}
+    done_criteria:
+      - {id: rework-misses, text: Have reworked every question missed on the final without looking at the solution}
+signoff_checklist:
+  - {id: teach-back, text: Can explain how the chain rule and u-substitution are related}

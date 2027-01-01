@@ -1,0 +1,1318 @@
+items:
+  - id: functions-01
+    guide_id: Functions
+    segment: "## Rule and Domain"
+    type: multiple_choice
+    title: Find the domain
+    prompt: 'What is the domain of $f(x) = \dfrac{\sqrt{x + 3}}{x - 1}$?'
+    choices:
+      - text: 'All $x \ge -3$ except $x = 1$'
+        correct: true
+        feedback: 'The root needs $x + 3 \ge 0$, and the denominator can''t be $0$.'
+      - text: 'All $x \ge -3$'
+        correct: false
+        feedback: 'At $x = 1$ the denominator is $0$.'
+      - text: 'All $x$ except $1$'
+        correct: false
+        feedback: 'For $x < -3$ the root of a negative number is not real.'
+      - text: 'All $x > 1$'
+        correct: false
+        feedback: 'The denominator may be negative. It only can''t be $0$.'
+    solution: 'The root needs $x \ge -3$ and the denominator needs $x \ne 1$.'
+  - id: functions-02
+    guide_id: Functions
+    segment: "## Function Notation"
+    type: math_expression
+    title: Put an expression in
+    prompt: 'For $f(x) = x^2 - 2x$, expand and simplify $f(3 + h)$.'
+    math: {answer: 'h^2 + 4h + 3', variables: [h], grading_mode: equivalent}
+    solution: '$(3 + h)^2 - 2(3 + h) = 9 + 6h + h^2 - 6 - 2h = h^2 + 4h + 3$.'
+  - id: functions-03
+    guide_id: Functions
+    segment: "## Average Rate of Change"
+    type: numerical
+    title: Average rate
+    prompt: 'Find the average rate of change of $f(x) = x^3$ from $x = 1$ to $x = 3$.'
+    numeric: {value: 13, tolerance: 0.001, tolerance_type: absolute}
+    solution: '$\dfrac{27 - 1}{3 - 1} = 13$.'
+  - id: composition-01
+    guide_id: Composition and Inverses
+    segment: "## Composition"
+    type: math_expression
+    title: Compose two functions
+    prompt: 'Let $f(x) = x^2 + 1$ and $g(x) = 3x - 2$. Find $f(g(x))$.'
+    math: {answer: '(3x - 2)^2 + 1', variables: [x], grading_mode: equivalent}
+    solution: 'The inner function $g$ acts first: $f(3x - 2) = (3x - 2)^2 + 1 = 9x^2 - 12x + 5$.'
+  - id: composition-02
+    guide_id: Composition and Inverses
+    segment: "## Composition"
+    type: multiple_choice
+    title: Take it apart
+    prompt: 'Which choice describes $e^{\sin x}$ as $f(g(x))$?'
+    choices:
+      - text: '$f(u) = e^u$ and $g(x) = \sin x$'
+        correct: true
+        feedback: 'You find the sine first and use it as the exponent.'
+      - text: '$f(u) = \sin u$ and $g(x) = e^x$'
+        correct: false
+        feedback: 'That is $\sin(e^x)$, with the order reversed.'
+      - text: '$f(u) = e^u$ and $g(x) = x$'
+        correct: false
+        feedback: 'That is just $e^x$. The sine is missing.'
+      - text: '$f(u) = u \sin u$ and $g(x) = e^x$'
+        correct: false
+        feedback: 'This is a product. $e^{\sin x}$ has the sine in the exponent.'
+    solution: 'The last operation is the exponential, so it is the outer function.'
+  - id: composition-03
+    guide_id: Composition and Inverses
+    segment: "## Inverses"
+    type: math_expression
+    title: Undo a function
+    prompt: 'Find $f^{-1}(x)$ for $f(x) = \dfrac{x - 4}{3}$.'
+    math: {answer: '3x + 4', variables: [x], grading_mode: equivalent}
+    solution: 'Solve $y = \dfrac{x - 4}{3}$ for $x$: $x = 3y + 4$. So $f^{-1}(x) = 3x + 4$.'
+  - id: trigonometric-01
+    guide_id: Trigonometric Functions
+    segment: "## Radians"
+    type: math_expression
+    title: Degrees to radians
+    prompt: 'Write $150°$ in radians. Give an exact answer.'
+    math: {answer: '\frac{5\pi}{6}', grading_mode: equivalent}
+    solution: '$150 \cdot \dfrac{\pi}{180} = \dfrac{5\pi}{6}$.'
+  - id: trigonometric-02
+    guide_id: Trigonometric Functions
+    segment: "## The Unit Circle, ## Identities"
+    type: numerical
+    title: Mind the sign
+    prompt: 'Suppose $\sin\theta = 0.6$ and $\theta$ is between $\frac{\pi}{2}$ and $\pi$. Find $\cos\theta$.'
+    numeric: {value: -0.8, tolerance: 0.001, tolerance_type: absolute}
+    solution: '$\cos^2\theta = 1 - 0.36 = 0.64$. On the left half of the circle the cosine is negative, so it is $-0.8$.'
+  - id: trigonometric-03
+    guide_id: Trigonometric Functions
+    segment: "## Going Backward"
+    type: multiple_answers
+    title: Find every solution
+    prompt: 'Which angles from $0$ to $2\pi$ satisfy $\cos\theta = \dfrac{1}{2}$?'
+    choices:
+      - text: '$\dfrac{\pi}{3}$'
+        correct: true
+        feedback: 'This one is in the table.'
+      - text: '$\dfrac{2\pi}{3}$'
+        correct: false
+        feedback: 'This point is on the left, so its cosine is $-\frac{1}{2}$.'
+      - text: '$\dfrac{4\pi}{3}$'
+        correct: false
+        feedback: 'This point is on the left, so its cosine is $-\frac{1}{2}$.'
+      - text: '$\dfrac{5\pi}{3}$'
+        correct: true
+        feedback: 'It is the mirror image of $\frac{\pi}{3}$ below the axis, equally far to the right.'
+    solution: 'Two points on the unit circle are $\frac{1}{2}$ to the right: one above the axis and one below.'
+  - id: exponentials-01
+    guide_id: Exponentials and Logarithms
+    segment: "## Solving for an Exponent"
+    type: numerical
+    title: Solve for the exponent
+    prompt: 'Solve $e^{2x} = 7$. Give $x$ to three decimal places.'
+    numeric: {value: 0.973, tolerance: 0.001, tolerance_type: absolute}
+    solution: '$2x = \ln 7$, so $x = \dfrac{\ln 7}{2} \approx 0.973$.'
+  - id: exponentials-02
+    guide_id: Exponentials and Logarithms
+    segment: "## Logarithms"
+    type: multiple_choice
+    title: Expand a logarithm
+    prompt: 'For positive $x$ and $y$, what is $\ln(x^2 y)$?'
+    choices:
+      - text: '$2\ln x + \ln y$'
+        correct: true
+        feedback: 'The product becomes a sum, and the power comes down in front.'
+      - text: '$2(\ln x + \ln y)$'
+        correct: false
+        feedback: 'The square belongs only to $x$.'
+      - text: '$2 \ln x \cdot \ln y$'
+        correct: false
+        feedback: 'The logarithm of a product is a sum, not a product.'
+      - text: '$(\ln x)^2 + \ln y$'
+        correct: false
+        feedback: 'The power is on $x$, inside the logarithm. It comes out as a factor.'
+    solution: '$\ln(x^2 y) = \ln(x^2) + \ln y = 2\ln x + \ln y$.'
+  - id: exponentials-03
+    guide_id: Exponentials and Logarithms
+    segment: "## Exponential Functions, ## Solving for an Exponent"
+    type: numerical
+    title: Half and half again
+    prompt: 'A sample of $80$ grams halves every $3$ days. How many grams are left after $12$ days?'
+    numeric: {value: 5, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'It halves $4$ times: $80 \cdot \left(\frac{1}{2}\right)^4 = 5$.'
+  - id: precalculus-review-01
+    guide_id: Precalculus Review
+    segment: "## Are You Ready?"
+    type: matching
+    title: Which guide helps?
+    prompt: Match each task to the guide that covers it.
+    pairs:
+      - {prompt: 'Find the time when a population triples', target: Exponentials and Logarithms}
+      - {prompt: 'Find how high a rider on a wheel is after a third of a turn', target: Trigonometric Functions}
+      - {prompt: 'Undo a formula that turns miles into kilometers', target: Composition and Inverses}
+      - {prompt: 'Find the average speed between two times', target: Functions}
+    solution: 'Growth needs logarithms, turning needs sine and cosine, undoing is an inverse, and an average speed is an average rate of change.'
+  - id: precalculus-review-02
+    guide_id: Precalculus Review
+    segment: "## Trigonometric Functions"
+    type: numerical
+    title: First crossing
+    prompt: 'A swing''s position is $y(t) = 6e^{-t/10}\cos\left(\dfrac{\pi t}{3}\right)$. At what $t > 0$ is $y$ first equal to $0$?'
+    numeric: {value: 1.5, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'The exponential is never $0$, so the cosine must be. $\dfrac{\pi t}{3} = \dfrac{\pi}{2}$ gives $t = 1.5$.'
+  - id: limits-01
+    guide_id: Limits
+    segment: "## Meaning"
+    type: multiple_choice
+    title: What a limit says
+    prompt: 'Suppose $\lim_{x \to 4} f(x) = 7$. What must be true?'
+    choices:
+      - text: '$f(4) = 7$'
+        correct: false
+        feedback: The limit says nothing about the value at $4$ itself.
+      - text: '$f(x)$ gets as close to $7$ as we like for $x$ close enough to $4$'
+        correct: true
+        feedback: A limit describes nearby values only.
+      - text: '$f$ is defined at $4$'
+        correct: false
+        feedback: A function can have a limit at a point where it is undefined.
+    solution: 'Limits describe behavior near a point, so $f(4)$ could be $7$, another number, or undefined.'
+  - id: limits-02
+    guide_id: Limits
+    segment: "## One-Sided Limits"
+    type: multiple_choice
+    title: Two pieces, one point
+    prompt: 'Let $f(x) = 2x$ for $x < 3$, $f(3) = 1$, and $f(x) = 9 - x$ for $x > 3$. What is $\lim_{x \to 3} f(x)$?'
+    choices:
+      - text: '$1$'
+        correct: false
+        feedback: 'That is $f(3)$. The limit ignores the value at the point.'
+      - text: '$6$'
+        correct: true
+        feedback: 'Both one-sided limits equal $6$.'
+      - text: '$3$'
+        correct: false
+        feedback: 'That is the input being approached, not the output.'
+      - text: 'It does not exist'
+        correct: false
+        feedback: 'Check both sides: $2 \cdot 3$ and $9 - 3$ are equal.'
+    solution: 'From the left, $2x \to 6$. From the right, $9 - x \to 6$. They agree, so the limit is $6$ even though $f(3) = 1$.'
+  - id: limits-03
+    guide_id: Limits
+    segment: "## One-Sided Limits"
+    type: multiple_choice
+    title: Two sides, two answers
+    prompt: 'Suppose $\lim_{x \to 5^-} g(x) = 3$, $\lim_{x \to 5^+} g(x) = 8$ and $g(5) = 8$. What is $\lim_{x \to 5} g(x)$?'
+    choices:
+      - text: '$8$'
+        correct: false
+        feedback: 'The value $g(5)$ does not decide the limit, and the left side heads somewhere else.'
+      - text: '$5.5$'
+        correct: false
+        feedback: One-sided limits are not averaged.
+      - text: 'It does not exist'
+        correct: true
+        feedback: 'The two sides head for different numbers.'
+      - text: '$3$'
+        correct: false
+        feedback: 'That is only the left-hand limit.'
+    solution: 'A two-sided limit needs both one-sided limits to be equal. Here they are $3$ and $8$.'
+  - id: computing-limits-01
+    guide_id: Computing Limits
+    segment: "## Factoring and Conjugates"
+    type: numerical
+    title: Factor and cancel
+    prompt: 'Find $\lim_{x \to 3} \dfrac{x^2 - 9}{x - 3}$.'
+    numeric: {value: 6, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'Factor the numerator as $(x - 3)(x + 3)$ and cancel $x - 3$. The limit of $x + 3$ at $3$ is $6$.'
+  - id: computing-limits-02
+    guide_id: Computing Limits
+    segment: "## The Squeeze Theorem"
+    type: numerical
+    title: Match the angle
+    prompt: 'Find $\lim_{x \to 0} \dfrac{\sin 4x}{2x}$, with $x$ in radians.'
+    numeric: {value: 2, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'Write it as $2 \cdot \dfrac{\sin 4x}{4x}$. The fraction approaches $1$, so the limit is $2$.'
+  - id: computing-limits-03
+    guide_id: Computing Limits
+    segment: "## Factoring and Conjugates"
+    type: math_expression
+    title: Remove the root
+    prompt: 'Find $\lim_{x \to 0} \dfrac{\sqrt{x + 16} - 4}{x}$. Give an exact answer.'
+    math: {answer: '\frac{1}{8}', grading_mode: equivalent}
+    solution: 'Multiply top and bottom by $\sqrt{x + 16} + 4$. After cancelling $x$, this leaves $\dfrac{1}{\sqrt{x + 16} + 4}$, which approaches $\frac{1}{8}$.'
+  - id: infinity-01
+    guide_id: Limits at Infinity
+    segment: "## Rational Functions"
+    type: numerical
+    title: Equal degrees
+    prompt: 'Find $\lim_{x \to \infty} \dfrac{6x^2 + x}{3x^2 - 5}$.'
+    numeric: {value: 2, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'Divide each term by $x^2$. The limit is $\frac{6 + 0}{3 - 0} = 2$.'
+  - id: infinity-02
+    guide_id: Limits at Infinity
+    segment: "## Rational Functions"
+    type: matching
+    title: Compare degrees
+    prompt: 'Match each function to its limit as $x \to \infty$.'
+    pairs:
+      - {prompt: '$\dfrac{4x + 1}{x^2 + 3}$', target: '0'}
+      - {prompt: '$\dfrac{4x^2 + 1}{x^2 + 3}$', target: '4'}
+      - {prompt: '$\dfrac{4x^3 + 1}{x^2 + 3}$', target: '∞'}
+    solution: 'The numerator has a lower degree in the first, an equal degree in the second and a higher degree in the third.'
+  - id: infinity-03
+    guide_id: Limits at Infinity
+    segment: "## Infinite Limits"
+    type: multiple_choice
+    title: Check the sign
+    prompt: 'What is $\lim_{x \to 2^-} \dfrac{x + 1}{x - 2}$?'
+    choices:
+      - text: '$\infty$'
+        correct: false
+        feedback: 'That is the limit from the right. From the left, $x - 2$ is negative.'
+      - text: '$-\infty$'
+        correct: true
+        feedback: 'The numerator is near $3$ and the denominator is small and negative.'
+      - text: '$0$'
+        correct: false
+        feedback: 'Dividing by a number near $0$ gives a large result, not a small one.'
+      - text: '$1$'
+        correct: false
+        feedback: 'That is the limit as $x \to \infty$, from comparing degrees.'
+    solution: 'Just left of $2$, the function is about $3$ divided by a tiny negative number, so it falls without bound.'
+  - id: infinity-04
+    guide_id: Limits at Infinity
+    segment: "## End Behavior, ## Infinite Limits"
+    type: multiple_answers
+    title: Find the asymptotes
+    prompt: 'Which lines are asymptotes of $f(x) = \dfrac{x^2 - 1}{x^2 - x}$?'
+    choices:
+      - text: '$x = 0$'
+        correct: true
+        feedback: 'The denominator is $0$ there and the numerator is $-1$.'
+      - text: '$x = 1$'
+        correct: false
+        feedback: 'Both numerator and denominator are $0$ there. After cancelling, it is a hole.'
+      - text: '$y = 1$'
+        correct: true
+        feedback: 'The degrees are equal and both leading coefficients are $1$.'
+      - text: '$y = 0$'
+        correct: false
+        feedback: 'This would need a numerator of lower degree.'
+    solution: 'For $x \neq 1$, $f(x) = \dfrac{x + 1}{x}$. That gives a vertical asymptote at $x = 0$, a hole at $x = 1$ and a horizontal asymptote at $y = 1$.'
+  - id: continuity-01
+    guide_id: Continuity
+    segment: "## Discontinuities"
+    type: matching
+    title: Name the discontinuity
+    prompt: Match each function to its discontinuity.
+    pairs:
+      - {prompt: '$\dfrac{x^2 - 1}{x - 1}$ at $1$', target: Removable}
+      - {prompt: '$\dfrac{\lvert x \rvert}{x}$ at $0$', target: Jump}
+      - {prompt: '$\dfrac{1}{x}$ at $0$', target: Infinite}
+    solution: 'In the first, the limit exists but the value is missing. In the second, the one-sided limits are $-1$ and $1$. The third grows without bound.'
+  - id: continuity-02
+    guide_id: Continuity
+    segment: "## Definition"
+    type: numerical
+    title: Make it continuous
+    prompt: 'Let $f(x) = 2x + 1$ for $x < 2$ and $f(x) = kx^2$ for $x \ge 2$. Which $k$ makes $f$ continuous at $2$?'
+    numeric: {value: 1.25, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'The left-hand limit is $5$ and $f(2) = 4k$. Setting $4k = 5$ gives $k = 1.25$.'
+  - id: continuity-03
+    guide_id: Continuity
+    segment: "## Intermediate Value Theorem"
+    type: multiple_choice
+    title: Where is the root?
+    prompt: 'Let $f(x) = x^3 - x - 3$. On which interval does the Intermediate Value Theorem guarantee that $f(x) = 0$ has a solution?'
+    choices:
+      - text: '$[-1, 0]$'
+        correct: false
+        feedback: '$f(-1) = -3$ and $f(0) = -3$, so there is no change of sign.'
+      - text: '$[0, 1]$'
+        correct: false
+        feedback: '$f(0) = -3$ and $f(1) = -3$, so there is no change of sign.'
+      - text: '$[1, 2]$'
+        correct: true
+        feedback: '$f(1) = -3$ and $f(2) = 3$, and $f$ is continuous.'
+      - text: '$[2, 3]$'
+        correct: false
+        feedback: '$f(2) = 3$ and $f(3) = 21$ are both positive.'
+    solution: 'A polynomial is continuous everywhere, so look for a change of sign. $f(1) = -3$ and $f(2) = 3$.'
+  - id: continuity-04
+    guide_id: Continuity
+    segment: "## Continuous Functions"
+    type: multiple_answers
+    title: Continuous everywhere
+    prompt: Which functions are continuous at every real number?
+    choices:
+      - text: '$e^{x^2}$'
+        correct: true
+        feedback: It is a composition of continuous functions.
+      - text: '$\dfrac{1}{x^2 + 1}$'
+        correct: true
+        feedback: 'The denominator is at least $1$, so it is never $0$.'
+      - text: '$\dfrac{x}{x - 5}$'
+        correct: false
+        feedback: 'The denominator is $0$ at $5$.'
+      - text: '$\tan x$'
+        correct: false
+        feedback: 'It is undefined wherever $\cos x = 0$, such as at $\frac{\pi}{2}$.'
+    solution: 'Combinations of continuous functions are continuous except where a denominator is $0$.'
+  - id: epsilon-delta-01
+    guide_id: Epsilon-Delta
+    segment: "## The Definition"
+    type: multiple_choice
+    title: Challenge and response
+    prompt: 'In the definition of $\lim_{x \to a} f(x) = L$, what must be shown?'
+    choices:
+      - text: 'For every $\delta > 0$ there is an $\varepsilon > 0$ that works'
+        correct: false
+        feedback: 'This reverses the order. The output tolerance $\varepsilon$ is given first.'
+      - text: 'For every $\varepsilon > 0$ there is a $\delta > 0$ that works'
+        correct: true
+        feedback: 'Any output tolerance must be met by some input distance.'
+      - text: 'There is one $\delta > 0$ that works for every $\varepsilon > 0$'
+        correct: false
+        feedback: '$\delta$ may depend on $\varepsilon$, and usually must shrink with it.'
+      - text: 'There is an $\varepsilon > 0$ and a $\delta > 0$ that work together'
+        correct: false
+        feedback: 'Meeting one challenge is not enough.'
+    solution: 'The tolerance $\varepsilon$ is the challenge and $\delta$ is the response, so $\delta$ is chosen after $\varepsilon$ is known.'
+  - id: epsilon-delta-02
+    guide_id: Epsilon-Delta
+    segment: "## Finding Delta"
+    type: numerical
+    title: Largest delta
+    prompt: 'For $\lim_{x \to 2} (4x - 1) = 7$ and $\varepsilon = 0.2$, what is the largest $\delta$ that works?'
+    numeric: {value: 0.05, tolerance: 0.0001, tolerance_type: absolute}
+    solution: '$|(4x - 1) - 7| = 4|x - 2|$, which is less than $0.2$ exactly when $|x - 2| < 0.05$.'
+  - id: epsilon-delta-03
+    guide_id: Epsilon-Delta
+    segment: "## Finding Delta"
+    type: ordering
+    title: Order the proof
+    prompt: 'Put the steps for proving $\lim_{x \to 1} (3x + 2) = 5$ in order.'
+    items:
+      - 'Let $\varepsilon > 0$ be given'
+      - 'Choose $\delta = \frac{\varepsilon}{3}$'
+      - 'Suppose $0 < |x - 1| < \delta$'
+      - 'Then $|(3x + 2) - 5| = 3|x - 1| < 3\delta = \varepsilon$'
+    solution: 'The tolerance is given first, then $\delta$ is chosen, then the implication is checked.'
+  - id: derivatives-01
+    guide_id: Derivatives
+    segment: "## Basic Rules"
+    type: math_expression
+    title: Differentiate a polynomial
+    prompt: 'Find $\dfrac{d}{dx}(2x^3 - 7x + 4)$.'
+    math: {answer: '6x^2 - 7', variables: [x], grading_mode: equivalent}
+    solution: 'Use the power rule on each term: $6x^2 - 7$. The constant contributes $0$.'
+  - id: derivatives-02
+    guide_id: Derivatives
+    segment: "## Differentiability"
+    type: true_false
+    title: Continuous and differentiable
+    prompt: 'If a function is continuous at a point, it is differentiable there.'
+    choices:
+      - {text: 'True', correct: false, feedback: '$\lvert x \rvert$ is continuous at $0$ but has a corner there.'}
+      - {text: 'False', correct: true, feedback: 'Only the reverse holds: differentiable implies continuous.'}
+    solution: 'Differentiability implies continuity, but not the other way around.'
+  - id: derivatives-03
+    guide_id: Derivatives
+    segment: "## Definition"
+    type: multiple_choice
+    title: Read the definition
+    prompt: 'Which limit is the derivative of $f(x) = x^3$ at $x = 2$?'
+    choices:
+      - text: '$\lim_{h \to 0} \dfrac{(2 + h)^3 - 8}{h}$'
+        correct: true
+        feedback: 'It is the change from $f(2) = 8$ to $f(2 + h)$, divided by the step $h$.'
+      - text: '$\lim_{h \to 0} \dfrac{(2^3 + h) - 8}{h}$'
+        correct: false
+        feedback: 'The $h$ goes inside the function: $f(2 + h) = (2 + h)^3$.'
+      - text: '$\lim_{h \to 2} \dfrac{(2 + h)^3 - 8}{h}$'
+        correct: false
+        feedback: 'The step $h$ shrinks to $0$. The point $2$ is already in the formula.'
+      - text: '$\dfrac{2^3 - 8}{0}$'
+        correct: false
+        feedback: 'This puts $h = 0$ in directly, which gives $\frac{0}{0}$ and no answer.'
+    solution: 'Put $x = 2$ in the definition: $f(2 + h) = (2 + h)^3$ and $f(2) = 8$.'
+  - id: derivatives-04
+    guide_id: Derivatives
+    segment: "## Basic Rules"
+    type: math_expression
+    title: Rewrite as a power
+    prompt: 'Find $\dfrac{d}{dx} \dfrac{4}{x^2}$.'
+    math: {answer: '-\frac{8}{x^3}', variables: [x], grading_mode: equivalent}
+    solution: 'Write it as $4x^{-2}$. The power rule gives $4 \cdot (-2)x^{-3} = -\dfrac{8}{x^3}$.'
+  - id: product-quotient-01
+    guide_id: Product and Quotient Rules
+    segment: "## Product Rule"
+    type: math_expression
+    title: Two factors
+    prompt: 'Find $\dfrac{d}{dx}(x^3 \cos x)$.'
+    math: {answer: '3x^2 \cos(x) - x^3 \sin(x)', variables: [x], grading_mode: equivalent}
+    solution: 'Each factor takes a turn: $3x^2 \cdot \cos x + x^3 \cdot (-\sin x)$.'
+  - id: product-quotient-02
+    guide_id: Product and Quotient Rules
+    segment: "## Product Rule"
+    type: numerical
+    title: From values alone
+    prompt: 'Suppose $f(2) = 3$, $f''(2) = -1$, $g(2) = 4$ and $g''(2) = 5$. Find $(fg)''(2)$.'
+    numeric: {value: 11, tolerance: 0.001, tolerance_type: absolute}
+    solution: '$f''(2)g(2) + f(2)g''(2) = (-1)(4) + (3)(5) = 11$. Multiplying the derivatives would give $-5$, which is the common mistake.'
+  - id: product-quotient-03
+    guide_id: Product and Quotient Rules
+    segment: "## Quotient Rule"
+    type: multiple_choice
+    title: Keep the order
+    prompt: 'What is $\dfrac{d}{dx} \dfrac{x}{x^2 + 1}$?'
+    choices:
+      - text: '$\dfrac{x^2 - 1}{(x^2 + 1)^2}$'
+        correct: false
+        feedback: 'The terms on top are swapped. Start with the derivative of the top.'
+      - text: '$\dfrac{1}{2x}$'
+        correct: false
+        feedback: 'This divides the derivatives, which is not how quotients work.'
+      - text: '$\dfrac{1 - x^2}{(x^2 + 1)^2}$'
+        correct: true
+        feedback: 'The top is $1 \cdot (x^2 + 1) - x \cdot 2x$.'
+      - text: '$\dfrac{1 + 3x^2}{(x^2 + 1)^2}$'
+        correct: false
+        feedback: 'The terms on top are subtracted, not added.'
+    solution: '$\dfrac{1 \cdot (x^2 + 1) - x \cdot 2x}{(x^2 + 1)^2} = \dfrac{1 - x^2}{(x^2 + 1)^2}$.'
+  - id: Q_CHAIN_01
+    guide_id: Chain Rule
+    segment: "## Statement, ## Using the Rule"
+    type: multiple_choice
+    title: Differentiate a composition
+    prompt: 'Find $\dfrac{d}{dx} \sin(3x^2)$.'
+    choices:
+      - text: '$6x \cos(3x^2)$'
+        correct: true
+        feedback: 'The outer derivative is $\cos(u)$, multiplied by the inner derivative $6x$.'
+      - text: '$\cos(3x^2)$'
+        correct: false
+        feedback: 'Multiply by the inner derivative, $(3x^2)'' = 6x$.'
+      - text: '$6x \sin(3x^2)$'
+        correct: false
+        feedback: 'The derivative of $\sin(u)$ is $\cos(u)$, not $\sin(u)$.'
+    solution: 'With $u = 3x^2$, the derivative is $\cos(u) \cdot 6x = 6x \cos(3x^2)$.'
+  - id: chain-02
+    guide_id: Chain Rule
+    segment: "## Statement"
+    type: ordering
+    title: Steps of the chain rule
+    prompt: 'Put the steps for differentiating $f(g(x))$ in order.'
+    items:
+      - 'Identify the inner function $g(x)$'
+      - 'Differentiate the outer function, leaving the inside alone'
+      - 'Multiply by $g''(x)$'
+    solution: 'Differentiate from the outside in, then multiply by the inner derivative.'
+  - id: chain-03
+    guide_id: Chain Rule
+    segment: "## Using the Rule"
+    type: numerical
+    title: Rate at a point
+    prompt: 'Let $f(x) = (x^2 - 3)^4$. Find $f''(2)$.'
+    numeric: {value: 16, tolerance: 0.001, tolerance_type: absolute}
+    solution: '$f''(x) = 4(x^2 - 3)^3 \cdot 2x$. At $x = 2$ this is $4 \cdot 1 \cdot 4 = 16$.'
+  - id: implicit-01
+    guide_id: Implicit Differentiation
+    segment: "## The Method"
+    type: math_expression
+    title: Slope on a circle
+    prompt: 'Find the slope of $x^2 + y^2 = 169$ at the point $(5, 12)$. Give an exact answer.'
+    math: {answer: '-\frac{5}{12}', grading_mode: equivalent}
+    solution: '$2x + 2y \dfrac{dy}{dx} = 0$, so $\dfrac{dy}{dx} = -\dfrac{x}{y} = -\dfrac{5}{12}$.'
+  - id: implicit-02
+    guide_id: Implicit Differentiation
+    segment: "## The Idea"
+    type: multiple_choice
+    title: Differentiate a power of y
+    prompt: 'If $y$ is a function of $x$, what is $\dfrac{d}{dx}\, y^3$?'
+    choices:
+      - text: '$3y^2$'
+        correct: false
+        feedback: 'That is the derivative with respect to $y$. The chain rule adds a factor.'
+      - text: '$3y^2 \dfrac{dy}{dx}$'
+        correct: true
+        feedback: 'The outer function cubes, and the inner function is $y$.'
+      - text: '$3x^2 \dfrac{dy}{dx}$'
+        correct: false
+        feedback: 'The inside stays as $y$. It does not turn into $x$.'
+      - text: '$0$'
+        correct: false
+        feedback: '$y$ changes with $x$, so it is not a constant.'
+    solution: '$y^3$ is a composition, so the derivative is $3y^2$ times the derivative of $y$.'
+  - id: implicit-03
+    guide_id: Implicit Differentiation
+    segment: "## Products of x and y"
+    type: multiple_choice
+    title: Both factors change
+    prompt: 'If $y$ is a function of $x$, what is $\dfrac{d}{dx}(x y^2)$?'
+    choices:
+      - text: '$y^2 + 2xy \dfrac{dy}{dx}$'
+        correct: true
+        feedback: 'The product rule gives two terms, and the second one needs the chain rule.'
+      - text: '$y^2$'
+        correct: false
+        feedback: 'This treats $y$ as a constant.'
+      - text: '$2y \dfrac{dy}{dx}$'
+        correct: false
+        feedback: 'This multiplies the two derivatives. Use the product rule.'
+      - text: '$y^2 + 2xy$'
+        correct: false
+        feedback: 'The derivative of $y^2$ needs a factor $\frac{dy}{dx}$.'
+    solution: '$1 \cdot y^2 + x \cdot 2y \dfrac{dy}{dx}$.'
+  - id: implicit-04
+    guide_id: Implicit Differentiation
+    segment: "## Products of x and y"
+    type: numerical
+    title: Slope with a mixed term
+    prompt: 'Find the slope of the curve $xy + y^2 = 6$ at the point $(1, 2)$.'
+    numeric: {value: -0.4, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'Differentiating gives $y + x \dfrac{dy}{dx} + 2y \dfrac{dy}{dx} = 0$, so $\dfrac{dy}{dx} = -\dfrac{y}{x + 2y} = -\dfrac{2}{5}$.'
+  - id: inverse-01
+    guide_id: Inverse Function Derivatives
+    segment: "## The Rule"
+    type: numerical
+    title: Flip the slope
+    prompt: 'Let $f(x) = x^3 + 2x$. Find $(f^{-1})''(3)$.'
+    numeric: {value: 0.2, tolerance: 0.001, tolerance_type: absolute}
+    solution: '$f(1) = 3$, so use the input $1$. $f''(x) = 3x^2 + 2$ gives $f''(1) = 5$, and the answer is $\frac{1}{5}$.'
+  - id: inverse-02
+    guide_id: Inverse Function Derivatives
+    segment: "## Logarithms and Exponentials"
+    type: math_expression
+    title: Inside a logarithm
+    prompt: 'Find $\dfrac{d}{dx} \ln(x^4)$ for $x > 0$.'
+    math: {answer: '\frac{4}{x}', variables: [x], grading_mode: equivalent}
+    solution: 'The chain rule gives $\dfrac{1}{x^4} \cdot 4x^3 = \dfrac{4}{x}$. Writing $\ln(x^4) = 4 \ln x$ gives the same answer.'
+  - id: inverse-03
+    guide_id: Inverse Function Derivatives
+    segment: "## Logarithms and Exponentials, ## Inverse Trigonometric Functions"
+    type: matching
+    title: Match the derivative
+    prompt: Match each function to its derivative.
+    pairs:
+      - {prompt: '$\ln x$', target: '1 / x'}
+      - {prompt: '$2^x$', target: '2^x times ln 2'}
+      - {prompt: '$\arctan x$', target: '1 / (1 + x²)'}
+      - {prompt: '$\arcsin x$', target: '1 / √(1 − x²)'}
+    solution: 'Each one comes from undoing the function, differentiating both sides and solving.'
+  - id: differentiation-01
+    guide_id: Differentiation
+    segment: "## Choosing a Rule"
+    type: matching
+    title: Which rule first?
+    prompt: Match each function to the rule you would apply first.
+    pairs:
+      - {prompt: '$x^2 e^x$', target: Product rule}
+      - {prompt: '$\cos(x^3)$', target: Chain rule}
+      - {prompt: '$\dfrac{\sin x}{x}$', target: Quotient rule}
+    solution: 'Look at the last operation: multiplying, applying cosine, and dividing.'
+  - id: differentiation-02
+    guide_id: Differentiation
+    segment: "## Choosing a Rule"
+    type: multiple_choice
+    title: Plan before you start
+    prompt: 'Which rules does $e^{x \cos x}$ need, in the order you apply them?'
+    choices:
+      - text: Product rule, then chain rule
+        correct: false
+        feedback: 'The last operation is the exponential, not the multiplication inside it.'
+      - text: Chain rule, then product rule
+        correct: true
+        feedback: 'The outer function is $e^u$, and its inside, $x \cos x$, is a product.'
+      - text: Chain rule only
+        correct: false
+        feedback: 'The derivative of the inside, $x \cos x$, needs a rule of its own.'
+      - text: Power rule
+        correct: false
+        feedback: 'The variable is in the exponent, so the power rule does not apply.'
+    solution: 'The derivative is $e^{x \cos x}(\cos x - x \sin x)$. The chain rule gives the first factor, and the product rule gives the second.'
+  - id: related-rates-01
+    guide_id: Related Rates
+    segment: "## The Method"
+    type: ordering
+    title: Steps for related rates
+    prompt: Put the steps for a related rates problem in order.
+    items:
+      - 'Name the quantities that change, and list the known rates'
+      - 'Write an equation that links the quantities at every moment'
+      - 'Differentiate both sides with respect to time'
+      - 'Substitute the values at the moment in question, and solve'
+    solution: 'The values for one moment go in last. Substituting them before differentiating turns the variables into constants.'
+  - id: related-rates-02
+    guide_id: Related Rates
+    segment: "## The Method"
+    type: math_expression
+    title: Spreading ripple
+    prompt: 'A circular ripple spreads so that its radius grows at $2$ m/s. How fast is its area growing, in square meters per second, when the radius is $5$ m? Give an exact answer.'
+    math: {answer: '20\pi', grading_mode: equivalent}
+    solution: '$A = \pi r^2$, so $\dfrac{dA}{dt} = 2\pi r \dfrac{dr}{dt} = 2\pi(5)(2) = 20\pi$.'
+  - id: related-rates-03
+    guide_id: Related Rates
+    segment: "## The Method"
+    type: multiple_choice
+    title: Differentiate with respect to time
+    prompt: 'A round balloon has volume $V = \dfrac{4}{3}\pi r^3$, and both $V$ and $r$ change with time. What is $\dfrac{dV}{dt}$?'
+    choices:
+      - text: '$4\pi r^2 \dfrac{dr}{dt}$'
+        correct: true
+        feedback: 'The radius depends on time, so the chain rule adds the factor $\frac{dr}{dt}$.'
+      - text: '$4\pi r^2$'
+        correct: false
+        feedback: 'That is the rate with respect to $r$. You are differentiating with respect to $t$.'
+      - text: '$\dfrac{4}{3}\pi \left(\dfrac{dr}{dt}\right)^3$'
+        correct: false
+        feedback: 'You can''t replace $r$ by its rate. Differentiate the cube first.'
+      - text: '$0$'
+        correct: false
+        feedback: 'This would be right only if the radius were constant.'
+    solution: 'Differentiate the outer cube to get $4\pi r^2$, then multiply by $\dfrac{dr}{dt}$.'
+  - id: related-rates-04
+    guide_id: Related Rates
+    segment: "## The Method"
+    type: numerical
+    title: Two cyclists
+    prompt: 'Two cyclists leave the same crossing. One is $6$ km east of it, riding east at $12$ km/h. The other is $8$ km north of it, riding north at $9$ km/h. How fast is the distance between them growing, in km/h?'
+    numeric: {value: 14.4, tolerance: 0.01, tolerance_type: absolute}
+    solution: 'With $z^2 = x^2 + y^2$, $z = 10$ and $z \dfrac{dz}{dt} = x\dfrac{dx}{dt} + y\dfrac{dy}{dt} = 72 + 72 = 144$. So $\dfrac{dz}{dt} = 14.4$.'
+  - id: linear-approximation-01
+    guide_id: Linear Approximation
+    segment: "## The Tangent Line as an Estimate"
+    type: numerical
+    title: Estimate a square root
+    prompt: 'Use a linear approximation at $a = 9$ to estimate $\sqrt{9.6}$.'
+    numeric: {value: 3.1, tolerance: 0.0005, tolerance_type: absolute}
+    solution: '$f(9) = 3$ and $f''(9) = \dfrac{1}{6}$, so the estimate is $3 + \dfrac{0.6}{6} = 3.1$. The true value is about $3.0984$.'
+  - id: linear-approximation-02
+    guide_id: Linear Approximation
+    segment: "## The Tangent Line as an Estimate"
+    type: math_expression
+    title: Near zero
+    prompt: 'Find the linear approximation of $f(x) = e^{2x}$ at $a = 0$.'
+    math: {answer: '1 + 2x', variables: [x], grading_mode: equivalent}
+    solution: '$f(0) = 1$, and $f''(x) = 2e^{2x}$ gives $f''(0) = 2$. So $L(x) = 1 + 2x$.'
+  - id: linear-approximation-03
+    guide_id: Linear Approximation
+    segment: "## How Good Is the Estimate?"
+    type: multiple_choice
+    title: Too high or too low?
+    prompt: 'The curve of $\ln x$ bends downward everywhere. You estimate $\ln(1.2)$ with the tangent line at $a = 1$. What can you say about the estimate?'
+    choices:
+      - text: It is too high
+        correct: true
+        feedback: 'The curve bends away below its tangent line. The estimate is $0.2$ and the true value is about $0.182$.'
+      - text: It is too low
+        correct: false
+        feedback: 'That happens when a curve bends upward.'
+      - text: It is exact
+        correct: false
+        feedback: 'Only a straight line equals its linear approximation everywhere.'
+      - text: You can't tell without a calculator
+        correct: false
+        feedback: 'The direction the curve bends is enough to decide.'
+    solution: 'A curve that bends downward lies below its tangent lines, so the line gives a value that is too high.'
+  - id: linear-approximation-04
+    guide_id: Linear Approximation
+    segment: "## Errors in Measurement"
+    type: numerical
+    title: Error in an area
+    prompt: 'You measure the side of a square as $30$ cm, with a possible error of $0.2$ cm. Use a differential to estimate the possible error in the area, in square centimeters.'
+    numeric: {value: 12, tolerance: 0.001, tolerance_type: absolute}
+    solution: '$dA = 2s\, ds = 2(30)(0.2) = 12$.'
+  - id: newtons-method-01
+    guide_id: Newton's Method
+    segment: "## The Method"
+    type: numerical
+    title: One step
+    prompt: 'Use Newton''s method on $x^2 - 7 = 0$, starting from $x_0 = 3$. Find $x_1$ to three decimal places.'
+    numeric: {value: 2.6667, tolerance: 0.001, tolerance_type: absolute}
+    solution: '$x_1 = 3 - \dfrac{2}{6} \approx 2.667$. The true solution, $\sqrt{7}$, is about $2.646$.'
+  - id: newtons-method-02
+    guide_id: Newton's Method
+    segment: "## The Method"
+    type: multiple_choice
+    title: What the step does
+    prompt: 'On the graph of $f$, where is the next guess $x_{n+1}$?'
+    choices:
+      - text: 'Where the tangent line at $x_n$ crosses the $x$-axis'
+        correct: true
+        feedback: 'The method solves the straight-line version of the equation.'
+      - text: 'Where the curve crosses the $x$-axis'
+        correct: false
+        feedback: 'That is the solution itself. If you could find it directly, you would not need the method.'
+      - text: 'Where the tangent line at $x_n$ crosses the $y$-axis'
+        correct: false
+        feedback: 'You want the function to be $0$, which happens on the $x$-axis.'
+      - text: 'Halfway between $x_n$ and the solution'
+        correct: false
+        feedback: 'You don''t know where the solution is. The step uses only the value and slope at $x_n$.'
+    solution: 'Setting the linear approximation at $x_n$ equal to $0$ and solving for $x$ gives the formula.'
+  - id: newtons-method-03
+    guide_id: Newton's Method
+    segment: "## The Method"
+    type: numerical
+    title: Two steps
+    prompt: 'Use Newton''s method on $x^3 + x - 1 = 0$, starting from $x_0 = 1$. Find $x_2$ to three decimal places.'
+    numeric: {value: 0.686, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'With $f''(x) = 3x^2 + 1$, $x_1 = 1 - \dfrac{1}{4} = 0.75$. Then $x_2 = 0.75 - \dfrac{0.171875}{2.6875} \approx 0.686$.'
+  - id: newtons-method-04
+    guide_id: Newton's Method
+    segment: "## When It Fails"
+    type: multiple_choice
+    title: A bad start
+    prompt: 'You use Newton''s method on $f(x) = x^2 - 4x + 1$, starting from $x_0 = 2$. What happens?'
+    choices:
+      - text: 'It stops at once, because $f''(2) = 0$'
+        correct: true
+        feedback: 'The tangent line at $2$ is horizontal and never meets the $x$-axis.'
+      - text: 'It finds the solution in one step'
+        correct: false
+        feedback: 'Check the derivative, $2x - 4$, at the starting point.'
+      - text: 'It goes back and forth between two guesses'
+        correct: false
+        feedback: 'That can happen for some functions, but here even the first step is impossible.'
+      - text: 'It fails because the equation has no solution'
+        correct: false
+        feedback: 'It has two, $2 + \sqrt{3}$ and $2 - \sqrt{3}$. Only the start is bad.'
+    solution: '$f''(x) = 2x - 4$ is $0$ at $x = 2$, so the formula divides by zero. Another start, such as $4$, works.'
+  - id: rates-and-approximation-01
+    guide_id: Rates and Approximation
+    segment: "## Choosing a Method"
+    type: matching
+    title: Which method?
+    prompt: Match each question to the method you would use.
+    pairs:
+      - {prompt: 'A melting snowball loses 3 cubic cm per minute. How fast is its radius shrinking?', target: Related rates}
+      - {prompt: 'A pond is 2.4 m deep and rising 0.1 m per hour. About how deep will it be in half an hour?', target: Linear approximation}
+      - {prompt: 'For which x does cos x equal x?', target: Newton's method}
+    solution: 'The first links two rates, the second uses a value and a rate to look slightly ahead, and the third is an equation with no exact solution by algebra.'
+  - id: rates-and-approximation-02
+    guide_id: Rates and Approximation
+    segment: "## Related Rates, ## Linear Approximation"
+    type: numerical
+    title: From rate to estimate
+    prompt: 'A kite is $30$ m above the ground and drifts sideways at a constant height. The string is straight, and its end is on the ground. When $50$ m of string is out, the kite is moving away at $2$ m/s. About how much string is out $1$ second later, by linear approximation?'
+    numeric: {value: 51.6, tolerance: 0.01, tolerance_type: absolute}
+    solution: 'The kite is $x = 40$ m away horizontally, because $30^2 + 40^2 = 50^2$. From $z^2 = x^2 + 30^2$, $\dfrac{dz}{dt} = \dfrac{x}{z} \cdot \dfrac{dx}{dt} = \dfrac{40}{50} \cdot 2 = 1.6$. So the string is about $50 + 1.6 = 51.6$ m.'
+  - id: mean-value-01
+    guide_id: Mean Value Theorem
+    segment: "## The Theorem"
+    type: numerical
+    title: Find the point
+    prompt: 'For $f(x) = x^2 + 3x$ on $[1, 5]$, find the $c$ promised by the Mean Value Theorem.'
+    numeric: {value: 3, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'The average rate is $\dfrac{40 - 4}{4} = 9$. Setting $2c + 3 = 9$ gives $c = 3$.'
+  - id: mean-value-02
+    guide_id: Mean Value Theorem
+    segment: "## The Theorem"
+    type: multiple_choice
+    title: Check the conditions
+    prompt: 'To which function does the Mean Value Theorem apply on $[-1, 1]$?'
+    choices:
+      - text: '$x^3$'
+        correct: true
+        feedback: 'It is continuous and differentiable everywhere.'
+      - text: '$\dfrac{1}{x}$'
+        correct: false
+        feedback: 'It is not defined at $0$, so it is not continuous on the interval.'
+      - text: '$x^{2/3}$'
+        correct: false
+        feedback: 'It is continuous, but it has a sharp point at $0$ and no derivative there.'
+      - text: '$\dfrac{1}{x^2}$'
+        correct: false
+        feedback: 'It breaks at $0$. Its values at $-1$ and $1$ are equal, yet its slope is never $0$.'
+    solution: 'The function must be continuous on the closed interval and differentiable inside it.'
+  - id: mean-value-03
+    guide_id: Mean Value Theorem
+    segment: "## What It Tells You"
+    type: multiple_choice
+    title: Same derivative
+    prompt: 'Suppose $f''(x) = g''(x)$ for every $x$. What must be true?'
+    choices:
+      - text: '$f(x) - g(x)$ is constant'
+        correct: true
+        feedback: 'The derivative of $f - g$ is $0$ everywhere, so it never changes.'
+      - text: '$f(x) = g(x)$'
+        correct: false
+        feedback: 'They could differ by a constant, like $x^2$ and $x^2 + 1$.'
+      - text: '$f$ and $g$ are both constant'
+        correct: false
+        feedback: 'Their derivatives are equal, but not necessarily $0$.'
+      - text: Nothing can be said
+        correct: false
+        feedback: 'Equal rates everywhere mean that the gap between them can''t change.'
+    solution: 'Apply the Mean Value Theorem to $f - g$. Its derivative is always $0$, so it is constant.'
+  - id: mean-value-04
+    guide_id: Mean Value Theorem
+    segment: "# Mean Value Theorem"
+    type: numerical
+    title: How far can it go?
+    prompt: 'Suppose $f(2) = 5$ and $f''(x) \le 3$ for every $x$. What is the largest possible value of $f(6)$?'
+    numeric: {value: 17, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'The average rate from $2$ to $6$ equals some $f''(c)$, so it is at most $3$. That gives $f(6) \le 5 + 3 \cdot 4 = 17$, and a line with slope $3$ reaches it.'
+  - id: curve-sketching-01
+    guide_id: Curve Sketching
+    segment: "## Increasing and Decreasing"
+    type: numerical
+    title: Local maximum
+    prompt: 'At which $x$ does $f(x) = x^3 - 12x$ have a local maximum?'
+    numeric: {value: -2, tolerance: 0.001, tolerance_type: absolute}
+    solution: '$f''(x) = 3(x - 2)(x + 2)$ changes from positive to negative at $x = -2$.'
+  - id: curve-sketching-02
+    guide_id: Curve Sketching
+    segment: "## Concavity"
+    type: numerical
+    title: Inflection point
+    prompt: 'At which $x$ does $f(x) = x^3 + 3x^2 - 5$ have an inflection point?'
+    numeric: {value: -1, tolerance: 0.001, tolerance_type: absolute}
+    solution: '$f''''(x) = 6x + 6$ changes sign at $x = -1$.'
+  - id: curve-sketching-03
+    guide_id: Curve Sketching
+    segment: "## Increasing and Decreasing, ## Concavity"
+    type: multiple_choice
+    title: Read the signs
+    prompt: 'On an interval, $f'' > 0$ and $f'''' < 0$. What does the graph do?'
+    choices:
+      - text: It rises, and gets less steep
+        correct: true
+        feedback: 'The slope is positive but decreasing.'
+      - text: It rises, and gets steeper
+        correct: false
+        feedback: 'That needs a slope that is increasing, so $f'''' > 0$.'
+      - text: It falls, and gets less steep
+        correct: false
+        feedback: 'The first derivative is positive, so the graph rises.'
+      - text: It falls, and gets steeper
+        correct: false
+        feedback: 'The first derivative is positive, so the graph rises.'
+    solution: 'The sign of $f''$ says whether the graph rises. The sign of $f''''$ says whether its slope is growing or shrinking.'
+  - id: curve-sketching-04
+    guide_id: Curve Sketching
+    segment: "## Increasing and Decreasing"
+    type: multiple_choice
+    title: What a zero derivative means
+    prompt: 'You know only that $f''(3) = 0$. What can you conclude about $x = 3$?'
+    choices:
+      - text: It is a critical point, and may or may not be a maximum or minimum
+        correct: true
+        feedback: 'You still need to know whether the sign of $f''$ changes there.'
+      - text: It is a local maximum or a local minimum
+        correct: false
+        feedback: 'For $(x - 3)^3$ the derivative is $0$ at $3$, but the graph keeps rising.'
+      - text: It is an inflection point
+        correct: false
+        feedback: 'That depends on the second derivative changing sign.'
+      - text: '$f(3) = 0$'
+        correct: false
+        feedback: 'The slope is $0$. The value can be anything.'
+    solution: 'A zero derivative makes it a critical point. The first derivative test decides what kind.'
+  - id: optimization-01
+    guide_id: Optimization
+    segment: "## The Method"
+    type: numerical
+    title: Fence by a river
+    prompt: 'You have $120$ m of fence for a rectangular field beside a straight river. The river side needs no fence. What is the largest possible area, in square meters?'
+    numeric: {value: 1800, tolerance: 0.5, tolerance_type: absolute}
+    solution: 'With two sides of length $x$, the third is $120 - 2x$, and $A = x(120 - 2x)$. $A'' = 120 - 4x = 0$ at $x = 30$, so the field is $30$ by $60$ and the area is $1800$.'
+  - id: optimization-02
+    guide_id: Optimization
+    segment: "## The Method"
+    type: numerical
+    title: Smallest sum
+    prompt: 'Find the smallest value of $x + \dfrac{16}{x}$ for $x > 0$.'
+    numeric: {value: 8, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'The derivative $1 - \dfrac{16}{x^2}$ is negative before $x = 4$ and positive after it. The smallest value is $4 + 4 = 8$. The question asks for the value, not for $x$.'
+  - id: optimization-03
+    guide_id: Optimization
+    segment: "## Closed Intervals"
+    type: numerical
+    title: Check the ends
+    prompt: 'Find the largest value of $f(x) = x^3 - 3x$ on $[0, 3]$.'
+    numeric: {value: 18, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'The critical point inside is $x = 1$. Compare $f(0) = 0$, $f(1) = -2$ and $f(3) = 18$.'
+  - id: optimization-04
+    guide_id: Optimization
+    segment: "## The Method"
+    type: multiple_choice
+    title: One variable first
+    prompt: 'Two positive numbers $x$ and $y$ have product $36$. You want the smallest possible sum. Which function should you differentiate?'
+    choices:
+      - text: '$x + \dfrac{36}{x}$'
+        correct: true
+        feedback: 'It is the sum, written with one variable.'
+      - text: '$x + y$'
+        correct: false
+        feedback: 'It still has two variables that depend on each other.'
+      - text: '$x + 36$'
+        correct: false
+        feedback: 'The requirement is $xy = 36$, so $y = \frac{36}{x}$.'
+      - text: '$xy$'
+        correct: false
+        feedback: 'That is the requirement. It is always $36$.'
+    solution: 'Use the requirement $xy = 36$ to replace $y$ by $\dfrac{36}{x}$ in the sum.'
+  - id: lhopital-01
+    guide_id: L'Hôpital's Rule
+    segment: "## The Rule"
+    type: numerical
+    title: Compare two rates
+    prompt: 'Find $\displaystyle\lim_{x \to 0} \frac{e^{3x} - 1}{x}$.'
+    numeric: {value: 3, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'The form is $\frac{0}{0}$. The rule gives $\dfrac{3e^{3x}}{1} \to 3$.'
+  - id: lhopital-02
+    guide_id: L'Hôpital's Rule
+    segment: "## The Rule"
+    type: multiple_choice
+    title: May you use it?
+    prompt: 'For which limit may you use L''Hôpital''s Rule right away?'
+    choices:
+      - text: '$\displaystyle\lim_{x \to 1} \frac{\ln x}{x - 1}$'
+        correct: true
+        feedback: 'Both parts approach $0$.'
+      - text: '$\displaystyle\lim_{x \to 0} \frac{\cos x}{x + 1}$'
+        correct: false
+        feedback: 'Substitution gives $1$. The form is not undecided.'
+      - text: '$\displaystyle\lim_{x \to 0^+} \frac{1}{x}$'
+        correct: false
+        feedback: 'The top is $1$, so this is not $\frac{0}{0}$. The limit is infinite.'
+      - text: '$\displaystyle\lim_{x \to \infty} x e^{-x}$'
+        correct: false
+        feedback: 'This is a product. Write it as $\frac{x}{e^x}$ first.'
+    solution: 'The rule needs a fraction of the form $\frac{0}{0}$ or $\frac{\infty}{\infty}$.'
+  - id: lhopital-03
+    guide_id: L'Hôpital's Rule
+    segment: "## The Rule"
+    type: math_expression
+    title: More than once
+    prompt: 'Find $\displaystyle\lim_{x \to 0} \frac{x - \sin x}{x^3}$. Give an exact answer.'
+    math: {answer: '\frac{1}{6}', grading_mode: equivalent}
+    solution: 'Each step is $\frac{0}{0}$ until the last: $\dfrac{1 - \cos x}{3x^2}$, then $\dfrac{\sin x}{6x}$, then $\dfrac{\cos x}{6} \to \dfrac{1}{6}$.'
+  - id: lhopital-04
+    guide_id: L'Hôpital's Rule
+    segment: "## Which Grows Faster?"
+    type: ordering
+    title: Slowest to fastest
+    prompt: 'Order these functions by how fast they grow as $x \to \infty$, slowest first.'
+    items:
+      - '$\ln x$'
+      - '$\sqrt{x}$'
+      - '$x^3$'
+      - '$e^x$'
+    solution: 'Logarithms are slowest, then powers from small to large, then exponentials.'
+  - id: analyzing-functions-01
+    guide_id: Analyzing Functions
+    segment: "## Choosing a Tool"
+    type: matching
+    title: Which tool?
+    prompt: Match each question to the tool that answers it.
+    pairs:
+      - {prompt: 'When is a rumor spreading fastest?', target: Sign change of the second derivative}
+      - {prompt: 'A tank held 40 L at noon and 70 L at 3 pm. Was it ever filling at exactly 10 L per hour?', target: Mean Value Theorem}
+      - {prompt: 'What is the highest temperature between 6 am and noon?', target: Compare critical points and ends}
+    solution: 'Fastest change is where the slope peaks, a certain rate at some moment comes from the Mean Value Theorem, and a largest value on a closed interval comes from comparing.'
+  - id: analyzing-functions-02
+    guide_id: Analyzing Functions
+    segment: "## Curve Sketching, ## Optimization"
+    type: math_expression
+    title: Highest value
+    prompt: 'Find the largest value of $f(x) = x e^{-x}$ for $x > 0$. Give an exact answer.'
+    math: {answer: 'e^{-1}', grading_mode: equivalent}
+    solution: '$f''(x) = e^{-x}(1 - x)$ is positive before $x = 1$ and negative after it, so the largest value is $f(1) = \dfrac{1}{e}$.'
+  - id: antiderivatives-01
+    guide_id: Antiderivatives
+    segment: "## Finding the Constant"
+    type: math_expression
+    title: Find the constant
+    prompt: 'Find $F(x)$ if $F''(x) = 4x$ and $F(1) = 5$.'
+    math: {answer: '2x^2 + 3', variables: [x], grading_mode: equivalent}
+    solution: '$F(x) = 2x^2 + C$, and $F(1) = 2 + C = 5$ gives $C = 3$.'
+  - id: antiderivatives-02
+    guide_id: Antiderivatives
+    segment: "## Basic Antiderivatives, ## Finding the Constant"
+    type: math_expression
+    title: Two terms and a value
+    prompt: 'Find $F(x)$ if $F''(x) = \cos x + e^x$ and $F(0) = 4$.'
+    math: {answer: '\sin(x) + e^x + 3', variables: [x], grading_mode: equivalent}
+    solution: '$F(x) = \sin x + e^x + C$, and $F(0) = 0 + 1 + C = 4$ gives $C = 3$.'
+  - id: antiderivatives-03
+    guide_id: Antiderivatives
+    segment: "## Basic Antiderivatives"
+    type: multiple_choice
+    title: The exception
+    prompt: 'What is $\displaystyle\int \frac{3}{x}\, dx$?'
+    choices:
+      - text: '$3 \ln \lvert x \rvert + C$'
+        correct: true
+        feedback: 'The constant stays, and $\frac{1}{x}$ comes from the logarithm.'
+      - text: '$\dfrac{3x^0}{0} + C$'
+        correct: false
+        feedback: 'The power rule divides by zero when the power is $-1$. It does not apply.'
+      - text: '$-\dfrac{3}{x^2} + C$'
+        correct: false
+        feedback: 'That is the derivative of $\frac{3}{x}$. You need the other direction.'
+      - text: '$\ln \lvert x^3 \rvert$, with no constant'
+        correct: false
+        feedback: '$\ln \lvert x^3 \rvert = 3 \ln \lvert x \rvert$ is one antiderivative, but the family needs $+\, C$.'
+    solution: 'The derivative of $\ln \lvert x \rvert$ is $\frac{1}{x}$, so the family is $3 \ln \lvert x \rvert + C$.'
+  - id: antiderivatives-04
+    guide_id: Antiderivatives
+    segment: "## Basic Antiderivatives"
+    type: multiple_choice
+    title: Check by differentiating
+    prompt: 'Which function is an antiderivative of $x e^x$? Differentiate the choices to find out.'
+    choices:
+      - text: '$(x - 1)e^x$'
+        correct: true
+        feedback: 'Its derivative is $e^x + (x - 1)e^x = x e^x$.'
+      - text: '$\dfrac{x^2}{2} e^x$'
+        correct: false
+        feedback: 'This treats the factors separately. Its derivative is $x e^x + \frac{x^2}{2} e^x$.'
+      - text: '$x e^x$'
+        correct: false
+        feedback: 'Its derivative is $e^x + x e^x$, which has an extra term.'
+      - text: '$(x + 1)e^x$'
+        correct: false
+        feedback: 'Its derivative is $(x + 2)e^x$.'
+    solution: 'By the product rule, the derivative of $(x - 1)e^x$ is $e^x + (x - 1)e^x = x e^x$.'
+  - id: definite-integrals-01
+    guide_id: Definite Integrals
+    segment: "# Definite Integrals"
+    type: numerical
+    title: Add up rectangles
+    prompt: 'Estimate the area under $f(x) = x^2$ from $0$ to $2$ with four rectangles of equal width. Use the value at the **right** end of each.'
+    numeric: {value: 3.75, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'The width is $0.5$ and the heights are $0.25$, $1$, $2.25$ and $4$. The sum is $0.5 \cdot 7.5 = 3.75$. The curve rises, so this is more than the true area, $\frac{8}{3}$.'
+  - id: definite-integrals-02
+    guide_id: Definite Integrals
+    segment: "## Area Below the Axis"
+    type: numerical
+    title: Use triangles
+    prompt: 'Find $\displaystyle\int_0^4 (x - 1)\, dx$ from areas of triangles.'
+    numeric: {value: 4, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'From $0$ to $1$ there is a triangle below the axis with area $0.5$. From $1$ to $4$ there is one above it with area $4.5$. The integral is $4.5 - 0.5 = 4$.'
+  - id: definite-integrals-03
+    guide_id: Definite Integrals
+    segment: "## Properties"
+    type: numerical
+    title: Split the interval
+    prompt: 'Suppose $\displaystyle\int_1^5 f(x)\, dx = 7$ and $\displaystyle\int_1^3 f(x)\, dx = 10$. Find $\displaystyle\int_3^5 f(x)\, dx$.'
+    numeric: {value: -3, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'Neighboring intervals add, so $10 + \int_3^5 f = 7$. A negative value means that more of the region lies below the axis.'
+  - id: definite-integrals-04
+    guide_id: Definite Integrals
+    segment: "## Area Below the Axis"
+    type: multiple_choice
+    title: Back where it started
+    prompt: 'A cart''s velocity $v$ satisfies $\displaystyle\int_0^{10} v(t)\, dt = 0$. What must be true?'
+    choices:
+      - text: At $t = 10$ the cart is where it was at $t = 0$
+        correct: true
+        feedback: 'The integral of velocity is displacement, and it is $0$.'
+      - text: The cart never moved
+        correct: false
+        feedback: 'It could have gone forward and come back.'
+      - text: The cart traveled a total distance of $0$
+        correct: false
+        feedback: 'Distance counts both directions as positive. Only the displacement is $0$.'
+      - text: 'The velocity at $t = 10$ is $0$'
+        correct: false
+        feedback: 'The integral says nothing about the velocity at one moment.'
+    solution: 'The integral of velocity is displacement. Forward and backward motion cancel.'
+  - id: fundamental-theorem-01
+    guide_id: Fundamental Theorem
+    segment: "## Evaluating Integrals"
+    type: numerical
+    title: Subtract two values
+    prompt: 'Evaluate $\displaystyle\int_1^2 (3x^2 + 4)\, dx$.'
+    numeric: {value: 11, tolerance: 0.001, tolerance_type: absolute}
+    solution: '$\left[x^3 + 4x\right]_1^2 = 16 - 5 = 11$.'
+  - id: fundamental-theorem-02
+    guide_id: Fundamental Theorem
+    segment: "## Area as a Function"
+    type: math_expression
+    title: How fast the area grows
+    prompt: 'Find $\dfrac{d}{dx} \displaystyle\int_1^x \sqrt{t^3 + 1}\, dt$ for $x > 0$.'
+    math: {answer: '\sqrt{x^3 + 1}', variables: [x], grading_mode: equivalent}
+    solution: 'The area grows as fast as the graph is high at the endpoint. The lower limit makes no difference.'
+  - id: fundamental-theorem-03
+    guide_id: Fundamental Theorem
+    segment: "## Evaluating Integrals"
+    type: multiple_choice
+    title: Does the theorem apply?
+    prompt: 'Which integral can you evaluate with the Fundamental Theorem?'
+    choices:
+      - text: '$\displaystyle\int_1^3 \frac{1}{x}\, dx$'
+        correct: true
+        feedback: '$\frac{1}{x}$ is continuous from $1$ to $3$. The value is $\ln 3$.'
+      - text: '$\displaystyle\int_{-1}^{2} \frac{1}{x}\, dx$'
+        correct: false
+        feedback: 'The function breaks at $0$, inside the interval.'
+      - text: '$\displaystyle\int_0^2 \frac{1}{(x - 1)^2}\, dx$'
+        correct: false
+        feedback: 'The function breaks at $1$, inside the interval.'
+      - text: '$\displaystyle\int_0^\pi \sec^2 x\, dx$'
+        correct: false
+        feedback: '$\sec^2 x$ breaks at $\frac{\pi}{2}$, inside the interval.'
+    solution: 'The function must be continuous on the whole interval, including the ends.'
+  - id: fundamental-theorem-04
+    guide_id: Fundamental Theorem
+    segment: "## Net Change"
+    type: numerical
+    title: A leaking tank
+    prompt: 'A tank holds $50$ liters. After $t$ minutes it is leaking at $2t$ liters per minute. How many liters are left after $5$ minutes?'
+    numeric: {value: 25, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'The amount lost is $\int_0^5 2t\, dt = 25$, so $50 - 25 = 25$ liters are left.'
+  - id: usub-01
+    guide_id: U-Substitution
+    segment: "## The Method, ## Choosing u"
+    type: multiple_choice
+    title: Choose the substitution
+    prompt: 'Which substitution works for $\displaystyle\int 2x\, e^{x^2}\, dx$?'
+    choices:
+      - text: '$u = 2x$'
+        correct: false
+        feedback: 'This leaves $e^{x^2}$ no simpler.'
+      - text: '$u = e^x$'
+        correct: false
+        feedback: '$e^{x^2}$ is not a simple function of $e^x$.'
+      - text: '$u = x^2$'
+        correct: true
+        feedback: 'Then $du = 2x\, dx$, which is already in the integral.'
+    solution: 'With $u = x^2$ the integral becomes $\int e^u\, du = e^{x^2} + C$.'
+  - id: usub-02
+    guide_id: U-Substitution
+    segment: "## Definite Integrals"
+    type: numerical
+    title: Change the limits
+    prompt: 'Evaluate $\displaystyle\int_0^2 2x (x^2 + 1)\, dx$.'
+    numeric: {value: 12, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'With $u = x^2 + 1$, the limits become $1$ and $5$. $\int_1^5 u\, du = \frac{25 - 1}{2} = 12$.'
+  - id: usub-03
+    guide_id: U-Substitution
+    segment: "## The Method"
+    type: multiple_choice
+    title: Adjust the constant
+    prompt: 'With $u = 1 - x^2$, what does $\displaystyle\int x\sqrt{1 - x^2}\, dx$ become?'
+    choices:
+      - text: '$-\dfrac{1}{2} \displaystyle\int \sqrt{u}\, du$'
+        correct: true
+        feedback: '$du = -2x\, dx$, so $x\, dx = -\frac{1}{2}\, du$.'
+      - text: '$\dfrac{1}{2} \displaystyle\int \sqrt{u}\, du$'
+        correct: false
+        feedback: 'The derivative of $1 - x^2$ is $-2x$. Keep the sign.'
+      - text: '$-2 \displaystyle\int \sqrt{u}\, du$'
+        correct: false
+        feedback: 'You have $x\, dx$, which is $du$ *divided* by $-2$.'
+      - text: '$\displaystyle\int x\sqrt{u}\, du$'
+        correct: false
+        feedback: 'Both variables are left. The factor $x$ belongs to $du$.'
+    solution: '$du = -2x\, dx$ gives $x\, dx = -\dfrac{1}{2}\, du$.'
+  - id: usub-04
+    guide_id: U-Substitution
+    segment: "## Choosing u, ## Definite Integrals"
+    type: math_expression
+    title: A logarithm appears
+    prompt: 'Evaluate $\displaystyle\int_0^1 \frac{x}{x^2 + 1}\, dx$. Give an exact answer.'
+    math: {answer: '\frac{\ln(2)}{2}', grading_mode: equivalent}
+    solution: 'With $u = x^2 + 1$, the limits become $1$ and $2$: $\dfrac{1}{2} \displaystyle\int_1^2 \frac{1}{u}\, du = \dfrac{\ln 2}{2}$.'
+  - id: area-between-curves-01
+    guide_id: Area Between Curves
+    segment: "## The Method"
+    type: math_expression
+    title: Parabola and line
+    prompt: 'Find the area between $y = x^2$ and $y = 2x$. Give an exact answer.'
+    math: {answer: '\frac{4}{3}', grading_mode: equivalent}
+    solution: 'They meet at $0$ and $2$, with the line on top. $\int_0^2 (2x - x^2)\, dx = 4 - \dfrac{8}{3} = \dfrac{4}{3}$.'
+  - id: area-between-curves-02
+    guide_id: Area Between Curves
+    segment: "## The Method"
+    type: numerical
+    title: Find the limits first
+    prompt: 'Find the area between $y = x^2$ and $y = x + 2$.'
+    numeric: {value: 4.5, tolerance: 0.001, tolerance_type: absolute}
+    solution: '$x^2 = x + 2$ gives $x = -1$ and $x = 2$. $\int_{-1}^{2} (x + 2 - x^2)\, dx = \dfrac{10}{3} + \dfrac{7}{6} = 4.5$.'
+  - id: area-between-curves-03
+    guide_id: Area Between Curves
+    segment: "## Curves That Cross"
+    type: multiple_choice
+    title: When graphs trade places
+    prompt: 'On $[0, 3]$, $f$ is above $g$ until $x = 2$, and $g$ is above $f$ after that. Which expression gives the total area between them?'
+    choices:
+      - text: '$\displaystyle\int_0^2 (f - g)\, dx + \int_2^3 (g - f)\, dx$'
+        correct: true
+        feedback: 'Each part is top minus bottom, so both count as positive.'
+      - text: '$\displaystyle\int_0^3 (f - g)\, dx$'
+        correct: false
+        feedback: 'The part after $2$ is negative and cancels some of the area.'
+      - text: '$\displaystyle\int_0^2 (f - g)\, dx - \int_2^3 (g - f)\, dx$'
+        correct: false
+        feedback: 'This subtracts the second area. It equals the integral without splitting.'
+      - text: '$\displaystyle\int_0^3 (f + g)\, dx$'
+        correct: false
+        feedback: 'The height of a strip is a difference, not a sum.'
+    solution: 'Split at the crossing, and use top minus bottom on each part.'
+  - id: area-between-curves-04
+    guide_id: Area Between Curves
+    segment: "## Slicing Sideways"
+    type: multiple_choice
+    title: Horizontal strips
+    prompt: 'Which integral gives the area between $x = y^2$ and the vertical line $x = 4$?'
+    choices:
+      - text: '$\displaystyle\int_{-2}^{2} (4 - y^2)\, dy$'
+        correct: true
+        feedback: 'Each strip runs from the parabola to the line, for $y$ from $-2$ to $2$.'
+      - text: '$\displaystyle\int_{0}^{4} (4 - y^2)\, dy$'
+        correct: false
+        feedback: 'The limits must be values of $y$. The graphs meet at $y = -2$ and $y = 2$.'
+      - text: '$\displaystyle\int_{-2}^{2} (y^2 - 4)\, dy$'
+        correct: false
+        feedback: 'This is left minus right, so it is negative.'
+      - text: '$\displaystyle\int_{0}^{4} \sqrt{x}\, dx$'
+        correct: false
+        feedback: 'This is only the half above the $x$-axis.'
+    solution: 'The line is on the right. $y^2 = 4$ gives the limits $-2$ and $2$.'
+  - id: integration-01
+    guide_id: Integration
+    segment: "## Fundamental Theorem"
+    type: numerical
+    title: Use the Fundamental Theorem
+    prompt: 'Evaluate $\displaystyle\int_1^3 2x\, dx$.'
+    numeric: {value: 8, tolerance: 0.001, tolerance_type: absolute}
+    solution: 'An antiderivative is $x^2$, so the value is $9 - 1 = 8$.'
+  - id: integration-02
+    guide_id: Integration
+    segment: "## Choosing a Method"
+    type: matching
+    title: Which setup?
+    prompt: Match each question to the way you would set it up.
+    pairs:
+      - {prompt: 'A plant grows at a known rate and is 5 cm tall now. How tall is it in 10 days?', target: Starting amount plus an integral}
+      - {prompt: 'A cart rolls forward and then back. How far does it travel in all?', target: Split where the velocity changes sign}
+      - {prompt: 'A sensor gives a speed every second, but no formula. About how far did it move?', target: Riemann sum}
+    solution: 'The first needs the change added to what was there, the second counts both directions as positive, and the third has no function to integrate.'
+  - id: limits-and-continuity-01
+    guide_id: Limits and Continuity
+    segment: "## Limits, ## Continuity"
+    type: essay
+    title: Limits without continuity
+    prompt: Explain in your own words how a function can have a limit at a point without being continuous there. Give an example.
+    solution: 'Continuity needs the limit to exist and to equal the value. $\frac{x^2 - 1}{x - 1}$ has limit $2$ at $1$ but is undefined there, so it is not continuous.'
+  - id: limits-and-continuity-02
+    guide_id: Limits and Continuity
+    segment: "## Choosing a Method"
+    type: matching
+    title: Which method first?
+    prompt: Match each limit to the best first step after trying substitution.
+    pairs:
+      - {prompt: '$\lim_{x \to 3} \dfrac{x^2 - 9}{x - 3}$', target: Factor and cancel}
+      - {prompt: '$\lim_{x \to 0} \dfrac{\sqrt{x + 1} - 1}{x}$', target: Multiply by the conjugate}
+      - {prompt: '$\lim_{x \to 1^+} \dfrac{x + 4}{x - 1}$', target: Check the sign of the denominator}
+      - {prompt: '$\lim_{x \to \infty} \dfrac{2x^2 + 1}{5x^2 - x}$', target: Divide by the highest power}
+    solution: 'The first two give $\frac{0}{0}$, the third gives a nonzero number over $0$, and the last gives $\frac{\infty}{\infty}$.'
