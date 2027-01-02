@@ -599,10 +599,10 @@ items:
     title: Match the derivative
     prompt: Match each function to its derivative.
     pairs:
-      - {prompt: '$\ln x$', target: '1 / x'}
-      - {prompt: '$2^x$', target: '2^x times ln 2'}
-      - {prompt: '$\arctan x$', target: '1 / (1 + x²)'}
-      - {prompt: '$\arcsin x$', target: '1 / √(1 − x²)'}
+      - {prompt: '$\ln x$', target: '$\dfrac{1}{x}$'}
+      - {prompt: '$2^x$', target: '$2^x \ln 2$'}
+      - {prompt: '$\arctan x$', target: '$\dfrac{1}{1 + x^2}$'}
+      - {prompt: '$\arcsin x$', target: '$\dfrac{1}{\sqrt{1 - x^2}}$'}
     solution: 'Each one comes from undoing the function, differentiating both sides and solving.'
   - id: differentiation-01
     guide_id: Differentiation
