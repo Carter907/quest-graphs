@@ -51,16 +51,22 @@ If you haven't made a graph yet, start with [Quest](https://github.com/Carter907
 
 ## Check it
 
-Download the release of `quest` named in [QUEST_VERSION](./QUEST_VERSION) from [its releases](https://github.com/Carter907/quest/releases). In this repository's folder, run:
+Download the release of `quest` named in [QUEST_VERSION](./QUEST_VERSION) from [its releases](https://github.com/Carter907/quest/releases), and unpack it. In this repository's folder, run these. If `quest` isn't on your `PATH`, type the path to the program instead, such as `~/Downloads/quest`.
 
 ```bash
 quest check --publish graphs/<name>   # fix every error, and read every warning
 quest serve graphs                    # then read your graph as a learner would
 ```
 
+An error stops your graph from being published. A warning doesn't, but the reviewer will ask about it. `quest` can't tell whether an answer is right, so check those yourself.
+
+`quest serve` saves your answers and notes in the graph's folder, in hidden files that Git ignores here.
+
 ## Send it
 
-Open a pull request that changes only your graph's folder, and fill in the template. The same checks run on it, after a maintainer allows them to start. Then a maintainer reviews it against [these criteria](./REVIEWING.md), and aims to reply within seven days. Merging it publishes the graph.
+Open a pull request that changes only your graph's folder, and fill in the template. The same checks run on it, after a maintainer allows them to start. If they fail, open the failed check to see the message, fix it, and push to the same branch.
+
+Then a maintainer reviews it against [these criteria](./REVIEWING.md), and aims to reply within seven days. Merging it publishes the graph.
 
 ## Change or remove a graph
 
