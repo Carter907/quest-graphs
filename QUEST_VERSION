@@ -1,4 +1,4 @@
 # The release of quest that checks the graphs and builds the website.
 # The checksum is the one for quest-linux-amd64.tar.gz in the release's SHA256SUMS.txt.
-version=v0.6.0
-sha256=daeb8be8d8614ba6dbe635331096cc00623fd16aaacc1e7be644780cdeedd11a
+version=v0.7.0
+sha256=9f336d5a51ac2d7634a646d7d0d00dc2042c5d7ca9f1795b2e0ef65f59705ceb
