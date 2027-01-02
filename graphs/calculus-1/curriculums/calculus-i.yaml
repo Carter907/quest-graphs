@@ -7,7 +7,7 @@ tags: [calculus]
 units:
   - id: precalculus-review
     title: Precalculus Review (optional)
-    goal: Check that you are ready, and refresh what you need. Take the quiz first, and read only the guides it points to.
+    goal: Check that you are ready, and refresh what you need. Start with the quiz on the Practice tab, and read only the guides it points to.
     time_budget: Before week 1, as needed
     guides: [Functions, Composition and Inverses, Trigonometric Functions, Exponentials and Logarithms, Precalculus Review]
     quizzes:
