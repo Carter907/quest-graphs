@@ -73,7 +73,7 @@ items:
       - text: '$\dfrac{x^2 - 3x + 2}{x - 2}$'
         correct: true
         feedback: 'The numerator is $(x - 1)(x - 2)$, so the limit is $1$.'
-    solution: 'A discontinuity is removable when the limit exists. That happens in the first and last functions, where $x - 2$ cancels.'
+    solution: 'A discontinuity is removable when the limit exists. That happens in $\dfrac{x^2 - 4}{x - 2}$ and $\dfrac{x^2 - 3x + 2}{x - 2}$, where $x - 2$ cancels.'
   - id: lc-match-pieces
     type: numerical
     prompt: 'Let $f(x) = cx + 1$ for $x \le 3$ and $f(x) = x^2 - 2$ for $x > 3$. Which $c$ makes $f$ continuous at $3$?'
